@@ -218,11 +218,19 @@ if(!teachers.length)$("finalTeachers").textContent="لا يوجد مدرسون";
 }
 
 function addColumn(){
-let name=prompt("اسم العمود:");
-if(!name||!name.trim())return;
-let max=Number(prompt("الدرجة العظمى لهذا العمود:"));
-if(!Number.isFinite(max)||max<=0)return alert("أدخل درجة عظمى صحيحة");
-daily.columns.push({name:name.trim(),max});
+let name=prompt("اكتب اسم العمود:");
+if(name===null || !name.trim()) return;
+
+let maxText=prompt("اكتب الدرجة العظمى للعمود:");
+if(maxText===null || maxText.trim()==="") return;
+
+let max=Number(maxText);
+if(!Number.isFinite(max)||max<=0){
+alert("يرجى إدخال درجة عظمى صحيحة");
+return;
+}
+
+daily.columns.push({name:name.trim(),max:max});
 daily.students.forEach(s=>s.values.push(""));
 saveDaily();
 renderDaily();
