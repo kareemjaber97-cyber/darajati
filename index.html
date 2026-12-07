@@ -3,322 +3,400 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14243d">
 <title>درجاتي</title>
 <style>
 :root{
- --bg:#101827;
- --panel:#1b2b43;
- --panel2:#243852;
- --blue:#315b89;
- --silver:#c4d0df;
- --text:#f1f5fa;
- --muted:#a9b8ca;
+--bg:#101827;--panel:#1b2b43;--panel2:#243852;
+--blue:#315b89;--silver:#c4d0df;--text:#f1f5fa;
+--muted:#a9b8ca;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- background:#14243d;padding:20px 16px;
- border-bottom:2px solid var(--blue);
- display:flex;align-items:center;justify-content:space-between;
-}
-header h1{margin:0;color:var(--silver);font-size:25px}
-header small{color:var(--muted)}
-main{padding:16px;max-width:850px;margin:auto}
-.welcome{text-align:center;padding:22px 5px}
-.welcome h2{color:var(--silver)}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Tahoma,Arial,sans-serif}
+header{background:#14243d;padding:18px;
+border-bottom:2px solid var(--blue);
+display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;color:var(--silver)}
+main{padding:15px;max-width:950px;margin:auto}
+h2{color:var(--silver)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{
- background:var(--panel);border:1px solid #405570;
- border-radius:14px;padding:20px 10px;
- text-align:center;cursor:pointer;
- min-height:135px;
-}
-.card:active,button:active{transform:scale(.98)}
-.card .symbol{font-size:32px;margin-bottom:12px}
-.card h3{margin:5px;color:var(--silver)}
+.card{background:var(--panel);border:1px solid #405570;
+border-radius:13px;padding:20px 8px;text-align:center;cursor:pointer}
+.card .symbol{font-size:30px}
+.card h3{color:var(--silver)}
 .card p{font-size:12px;color:var(--muted)}
-.section{
- display:none;background:var(--panel);
- border:1px solid #405570;border-radius:14px;
- padding:16px;margin-top:16px;
-}
-.section h2{color:var(--silver);margin-top:0}
-button{
- background:var(--blue);color:white;border:0;
- border-radius:9px;padding:11px 15px;
- font-size:14px;cursor:pointer;margin:4px;
-}
-button.secondary{background:var(--panel2);border:1px solid #60748d}
-button.danger{background:#963d4b}
-input,select{
- background:#101d30;color:white;border:1px solid #526983;
- border-radius:8px;padding:12px;width:100%;margin:6px 0;
- font-size:15px;
-}
+.section{display:none;background:var(--panel);
+border:1px solid #405570;border-radius:13px;padding:14px;margin-top:12px}
+button{background:var(--blue);color:white;border:0;
+border-radius:8px;padding:11px 13px;margin:4px;cursor:pointer}
+.secondary{background:var(--panel2);border:1px solid #60748d}
+.danger{background:#963d4b}
+input{background:#101d30;color:white;border:1px solid #526983;
+border-radius:7px;padding:10px;margin:5px 0;min-width:0}
+input[type=text]{width:100%}
 label{color:var(--silver);font-size:13px}
-.item{
- background:var(--panel2);padding:12px;border-radius:9px;
- margin:8px 0;display:flex;justify-content:space-between;
- align-items:center;gap:8px;flex-wrap:wrap;
-}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:550px}
-th,td{border:1px solid #526983;padding:9px;text-align:center}
+.item{background:var(--panel2);padding:10px;
+border-radius:8px;margin:8px 0}
+.table-wrap{overflow-x:auto;margin-top:15px}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{border:1px solid #526983;padding:7px;text-align:center}
 th{background:#263e5b;color:var(--silver)}
-td input{min-width:75px}
-.back{margin-bottom:12px}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+td input{width:75px;text-align:center}
+.total{color:#ffe18a;font-weight:bold}
+.result{background:#14243d;padding:13px;border-radius:9px;margin-top:12px}
+small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px}
 </style>
 </head>
 <body>
 
 <header>
- <div>
-  <h1>درجاتي</h1>
-  <small>نظام إدارة وحساب درجات الطلاب</small>
- </div>
- <div style="font-size:30px">📘</div>
+<div>
+<h1>درجاتي</h1>
+<small>نظام إدارة وحساب درجات الطلاب</small>
+</div>
+<div style="font-size:30px">📘</div>
 </header>
 
 <main>
- <div id="home">
-  <div class="welcome">
-   <h2>أهلاً بك في درجاتي</h2>
-   <p style="color:var(--muted)">اختر النظام الذي تريد العمل عليه</p>
-  </div>
+<div id="home">
+<div style="text-align:center;padding:20px">
+<h2>أهلاً بك في درجاتي</h2>
+<p style="color:var(--muted)">اختر النظام الذي تريد العمل عليه</p>
+</div>
+<div class="cards">
+<div class="card" onclick="show('daily')">
+<div class="symbol">📝</div>
+<h3>النظام اليومي</h3>
+<p>الامتحانات وحساب الدرجات</p>
+</div>
+<div class="card" onclick="show('final')">
+<div class="symbol">🎓</div>
+<h3>النظام النهائي</h3>
+<p>سجلات المدرسين</p>
+</div>
+<div class="card" onclick="show('teachers')">
+<div class="symbol">👨‍🏫</div>
+<h3>المدرسون</h3>
+<p>إدارة المدرسين</p>
+</div>
+<div class="card" onclick="show('settings')">
+<div class="symbol">⚙️</div>
+<h3>الإعدادات</h3>
+<p>الألوان والمظهر</p>
+</div>
+</div>
+</div>
 
-  <div class="cards">
-   <div class="card" onclick="show('daily')">
-    <div class="symbol">📝</div>
-    <h3>النظام اليومي</h3>
-    <p>إنشاء أعمدة الامتحانات وحساب الدرجات</p>
-   </div>
-   <div class="card" onclick="show('final')">
-    <div class="symbol">🎓</div>
-    <h3>النظام النهائي</h3>
-    <p>سجلات المدرسين والنتائج النهائية</p>
-   </div>
-   <div class="card" onclick="show('teachers')">
-    <div class="symbol">👨‍🏫</div>
-    <h3>المدرسون</h3>
-    <p>إضافة وإدارة المدرسين</p>
-   </div>
-   <div class="card" onclick="show('settings')">
-    <div class="symbol">⚙️</div>
-    <h3>الإعدادات</h3>
-    <p>الألوان والخطوط والمظهر</p>
-   </div>
-  </div>
- </div>
+<section id="daily" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>📝 النظام اليومي</h2>
 
- <section id="daily" class="section">
-  <button class="secondary back" onclick="home()">↩ الرئيسية</button>
-  <h2>📝 النظام اليومي</h2>
-  <p style="color:var(--muted)">هذه مساحة إعداد جدولك اليومي. سنضيف أدوات الترحيل والحساب في المرحلة التالية.</p>
-  <label>اسم كشف الدرجات</label>
-  <input id="dailyName" placeholder="مثلاً: امتحان الشهر الأول">
-  <label>اسم الطالب</label>
-  <input id="studentName" placeholder="اسم الطالب">
-  <div id="dailyColumns"></div>
-  <button onclick="addColumn()">＋ إضافة عمود</button>
-  <button onclick="addStudent()">إضافة طالب</button>
-  <div class="table-wrap" style="margin-top:15px">
-   <table id="dailyTable">
-    <thead><tr><th>اسم الطالب</th></tr></thead>
-    <tbody></tbody>
-   </table>
-  </div>
- </section>
+<label>اسم كشف الدرجات</label>
+<input type="text" id="dailyName" placeholder="مثلاً امتحان الشهر الأول">
 
- <section id="teachers" class="section">
-  <button class="secondary back" onclick="home()">↩ الرئيسية</button>
-  <h2>👨‍🏫 إدارة المدرسين</h2>
-  <label>اسم المدرس</label>
-  <input id="teacherName" placeholder="اكتب اسم المدرس">
-  <button onclick="addTeacher()">＋ إضافة مدرس</button>
-  <div id="teacherList"></div>
- </section>
+<div class="item">
+<h3>إدارة الأعمدة</h3>
+<button onclick="addColumn()">＋ إضافة عمود</button>
+<div id="dailyColumns"></div>
+</div>
 
- <section id="final" class="section">
-  <button class="secondary back" onclick="home()">↩ الرئيسية</button>
-  <h2>🎓 النظام النهائي</h2>
-  <p style="color:var(--muted)">اختر المدرس لعرض سجلاته النهائية.</p>
-  <div id="finalTeachers"></div>
- </section>
+<div class="item">
+<h3>إضافة طالب</h3>
+<input type="text" id="studentName" placeholder="اسم الطالب">
+<button onclick="addStudent()">إضافة الطالب</button>
+</div>
 
- <section id="settings" class="section">
-  <button class="secondary back" onclick="home()">↩ الرئيسية</button>
-  <h2>⚙️ إعدادات المظهر</h2>
-  <label>لون خلفية التطبيق</label>
-  <input type="color" id="bgColor" value="#101827">
-  <label>لون الأزرار</label>
-  <input type="color" id="buttonColor" value="#315b89">
-  <label>لون العناوين</label>
-  <input type="color" id="titleColor" value="#c4d0df">
-  <button onclick="saveAppearance()">حفظ المظهر</button>
-  <button class="secondary" onclick="resetAppearance()">استعادة الألوان الأصلية</button>
- </section>
+<div class="table-wrap">
+<table id="dailyTable">
+<thead></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="result">
+<div>عدد الطلاب: <strong id="studentCount">0</strong></div>
+<div>مجموع الدرجات العظمى: <strong id="maxTotal">0</strong></div>
+</div>
+
+<div id="dailyResults"></div>
+<p><small>يتم حفظ التعديلات تلقائياً على هذا الهاتف.</small></p>
+</section>
+
+<section id="teachers" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>👨‍🏫 إدارة المدرسين</h2>
+<input id="teacherName" placeholder="اسم المدرس">
+<button onclick="addTeacher()">＋ إضافة مدرس</button>
+<div id="teacherList"></div>
+</section>
+
+<section id="final" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>🎓 النظام النهائي</h2>
+<div id="finalTeachers"></div>
+</section>
+
+<section id="settings" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>⚙️ إعدادات المظهر</h2>
+<label>لون الخلفية</label>
+<input type="color" id="bgColor" value="#101827">
+<label>لون الأزرار</label>
+<input type="color" id="buttonColor" value="#315b89">
+<label>لون العناوين</label>
+<input type="color" id="titleColor" value="#c4d0df">
+<button onclick="saveAppearance()">حفظ المظهر</button>
+</section>
 </main>
 
 <footer>درجاتي © 2026</footer>
 
 <script>
-let teachers=JSON.parse(localStorage.getItem("darajati_teachers")||"[]");
-let columns=[];
-let students=[];
+const $=id=>document.getElementById(id);
 
-function saveTeachers(){
- localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+let teachers=JSON.parse(localStorage.getItem("darajati_teachers")||"[]");
+let daily=JSON.parse(localStorage.getItem("darajati_daily")||
+'{"name":"","columns":[],"students":[]}');
+
+function saveDaily(){
+localStorage.setItem("darajati_daily",JSON.stringify(daily));
 }
+
 function show(id){
- document.getElementById("home").style.display="none";
- document.querySelectorAll(".section").forEach(s=>s.style.display="none");
- document.getElementById(id).style.display="block";
- if(id==="teachers")renderTeachers();
- if(id==="final")renderFinal();
+$("home").style.display="none";
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+$(id).style.display="block";
+if(id==="daily")renderDaily();
+if(id==="teachers")renderTeachers();
+if(id==="final")renderFinal();
 }
 function home(){
- document.getElementById("home").style.display="block";
- document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+$("home").style.display="block";
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
 }
+
 function addTeacher(){
- let input=document.getElementById("teacherName");
- let name=input.value.trim();
- if(!name){alert("اكتب اسم المدرس أولاً");return}
- teachers.push({id:Date.now(),name:name,records:[]});
- saveTeachers();
- input.value="";
- renderTeachers();
+let name=$("teacherName").value.trim();
+if(!name)return alert("اكتب اسم المدرس");
+teachers.push({id:Date.now(),name,records:[]});
+localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+$("teacherName").value="";
+renderTeachers();
 }
 function renderTeachers(){
- let box=document.getElementById("teacherList");
- box.innerHTML="";
- teachers.forEach(t=>{
-  let div=document.createElement("div");
-  div.className="item";
-  let name=document.createElement("strong");
-  name.textContent=t.name;
-  let del=document.createElement("button");
-  del.className="danger";
-  del.textContent="حذف";
-  del.onclick=()=>deleteTeacher(t.id);
-  div.append(name,del);
-  box.appendChild(div);
- });
-}
-function deleteTeacher(id){
- if(!confirm("هل تريد حذف المدرس وسجلاته؟"))return;
- teachers=teachers.filter(t=>t.id!==id);
- saveTeachers();renderTeachers();renderFinal();
+$("teacherList").innerHTML="";
+teachers.forEach(t=>{
+let div=document.createElement("div");
+div.className="item";
+let name=document.createElement("strong");
+name.textContent=t.name;
+let del=document.createElement("button");
+del.className="danger";
+del.textContent="حذف";
+del.onclick=()=>{
+if(!confirm("حذف المدرس وسجلاته؟"))return;
+teachers=teachers.filter(x=>x.id!==t.id);
+localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+renderTeachers();
+};
+div.append(name,del);
+$("teacherList").append(div);
+});
 }
 function renderFinal(){
- let box=document.getElementById("finalTeachers");
- box.innerHTML="";
- if(!teachers.length){box.textContent="لا يوجد مدرسون مسجلون حتى الآن";return}
- teachers.forEach(t=>{
-  let div=document.createElement("div");
-  div.className="item";
-  let name=document.createElement("strong");
-  name.textContent=t.name;
-  let info=document.createElement("span");
-  info.textContent="عدد السجلات: "+t.records.length;
-  div.append(name,info);
-  box.appendChild(div);
- });
+$("finalTeachers").innerHTML="";
+teachers.forEach(t=>{
+let d=document.createElement("div");
+d.className="item";
+d.textContent=t.name;
+$("finalTeachers").append(d);
+});
+if(!teachers.length)$("finalTeachers").textContent="لا يوجد مدرسون";
 }
+
 function addColumn(){
- let name=prompt("اكتب اسم العمود");
- if(!name)return;
- columns.push(name);
- let head=document.querySelector("#dailyTable thead tr");
- let th=document.createElement("th");
- th.textContent=name;
- head.appendChild(th);
- students.forEach((s,i)=>{
-  let td=document.createElement("td");
-  let inp=document.createElement("input");
-  inp.type="number";inp.placeholder="الدرجة";
-  td.appendChild(inp);
-  document.querySelectorAll("#dailyTable tbody tr")[i].appendChild(td);
- });
- let div=document.createElement("div");
- div.className="item";
- div.textContent=name;
- let del=document.createElement("button");
- del.className="danger";del.textContent="حذف العمود";
- del.onclick=()=>removeColumn(columns.length-1);
- div.appendChild(del);
- document.getElementById("dailyColumns").appendChild(div);
+let name=prompt("اسم العمود:");
+if(!name||!name.trim())return;
+let max=Number(prompt("الدرجة العظمى لهذا العمود:"));
+if(!Number.isFinite(max)||max<=0)return alert("أدخل درجة عظمى صحيحة");
+daily.columns.push({name:name.trim(),max});
+daily.students.forEach(s=>s.values.push(""));
+saveDaily();
+renderDaily();
 }
-function removeColumn(index){
- if(index<0||index>=columns.length)return;
- columns.splice(index,1);
- document.getElementById("dailyColumns").innerHTML="";
- document.querySelector("#dailyTable thead tr").innerHTML="<th>اسم الطالب</th>";
- document.querySelector("#dailyTable tbody").innerHTML="";
- let old=[...students];
- students=[];old.forEach(s=>createStudentRow(s.name));
- columns.forEach(c=>addExistingColumn(c));
+
+function editColumn(i){
+let c=daily.columns[i];
+let name=prompt("تعديل اسم العمود:",c.name);
+if(name===null)return;
+let max=prompt("تعديل الدرجة العظمى:",c.max);
+if(max===null)return;
+max=Number(max);
+if(!name.trim()||!Number.isFinite(max)||max<=0)
+return alert("بيانات غير صحيحة");
+c.name=name.trim();c.max=max;
+saveDaily();renderDaily();
 }
-function addExistingColumn(name){
- columns.pop();
- let th=document.createElement("th");th.textContent=name;
- document.querySelector("#dailyTable thead tr").appendChild(th);
- document.querySelectorAll("#dailyTable tbody tr").forEach(row=>{
-  let td=document.createElement("td");
-  let inp=document.createElement("input");inp.type="number";
-  td.appendChild(inp);row.appendChild(td);
- });
- columns.push(name);
+
+function deleteColumn(i){
+if(!confirm("هل تريد حذف هذا العمود ودرجاته؟"))return;
+daily.columns.splice(i,1);
+daily.students.forEach(s=>s.values.splice(i,1));
+saveDaily();renderDaily();
 }
-function createStudentRow(name){
- students.push({name});
- let tr=document.createElement("tr");
- let td=document.createElement("td");td.textContent=name;tr.appendChild(td);
- columns.forEach(()=>{
-  let cell=document.createElement("td");
-  let inp=document.createElement("input");inp.type="number";inp.placeholder="الدرجة";
-  cell.appendChild(inp);tr.appendChild(cell);
- });
- document.querySelector("#dailyTable tbody").appendChild(tr);
-}
+
 function addStudent(){
- let input=document.getElementById("studentName");
- let name=input.value.trim();
- if(!name){alert("اكتب اسم الطالب");return}
- createStudentRow(name);input.value="";
+let name=$("studentName").value.trim();
+if(!name)return alert("اكتب اسم الطالب");
+daily.students.push({
+name,
+values:daily.columns.map(()=> "")
+});
+$("studentName").value="";
+saveDaily();renderDaily();
 }
+
+function deleteStudent(i){
+if(!confirm("حذف هذا الطالب ودرجاته؟"))return;
+daily.students.splice(i,1);
+saveDaily();renderDaily();
+}
+
+function numberWords(n){
+n=Math.round(n);
+if(n===0)return "صفر";
+const ones=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
+const teens=["عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
+const tens=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+const hundreds=["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة","تسعمائة"];
+function under100(x){
+if(x<10)return ones[x];
+if(x<20)return teens[x-10];
+let u=x%10,t=Math.floor(x/10);
+return u?ones[u]+" و"+tens[t]:tens[t];
+}
+function part(x){
+let h=Math.floor(x/100),r=x%100;
+return [hundreds[h],under100(r)].filter(Boolean).reverse().join(" و");
+}
+if(n<0)return "سالب "+numberWords(-n);
+if(n<100)return under100(n);
+if(n<1000)return part(n);
+if(n<10000){
+let th=Math.floor(n/1000),r=n%1000;
+let first=th===1?"ألف":th===2?"ألفان":ones[th]+" آلاف";
+return r?first+" و"+part(r):first;
+}
+return String(n);
+}
+
+function calculate(s){
+return s.values.reduce((sum,v)=>sum+(v===""?0:Number(v)),0);
+}
+
+function renderDaily(){
+$("dailyName").value=daily.name||"";
+$("dailyName").oninput=()=>{
+daily.name=$("dailyName").value;saveDaily();
+};
+
+$("dailyColumns").innerHTML="";
+daily.columns.forEach((c,i)=>{
+let d=document.createElement("div");
+d.className="item";
+let txt=document.createElement("span");
+txt.textContent=c.name+" — الدرجة العظمى: "+c.max;
+let edit=document.createElement("button");
+edit.textContent="تعديل";
+edit.className="secondary";
+edit.onclick=()=>editColumn(i);
+let del=document.createElement("button");
+del.textContent="حذف";
+del.className="danger";
+del.onclick=()=>deleteColumn(i);
+d.append(txt,edit,del);
+$("dailyColumns").append(d);
+});
+
+let head=$("dailyTable").querySelector("thead");
+let body=$("dailyTable").querySelector("tbody");
+head.innerHTML="";body.innerHTML="";
+let tr=document.createElement("tr");
+["اسم الطالب",...daily.columns.map(c=>c.name),"المجموع","المجموع كتابة","إجراء"].forEach(x=>{
+let th=document.createElement("th");th.textContent=x;tr.append(th);
+});
+head.append(tr);
+
+daily.students.forEach((s,i)=>{
+let row=document.createElement("tr");
+let name=document.createElement("td");name.textContent=s.name;row.append(name);
+
+daily.columns.forEach((c,j)=>{
+let td=document.createElement("td");
+let inp=document.createElement("input");
+inp.type="number";inp.min="0";inp.max=c.max;
+inp.value=s.values[j]??"";
+inp.placeholder="0";
+inp.onchange=()=>{
+let v=inp.value;
+if(v!==""&&(Number(v)<0||Number(v)>c.max)){
+alert("الدرجة يجب أن تكون بين صفر و"+c.max);
+inp.value="";v="";
+}
+s.values[j]=v;
+saveDaily();renderDaily();
+};
+td.append(inp);row.append(td);
+});
+
+let total=calculate(s);
+let tdTotal=document.createElement("td");
+tdTotal.className="total";tdTotal.textContent=total;row.append(tdTotal);
+
+let words=document.createElement("td");
+words.textContent=numberWords(total);
+row.append(words);
+
+let action=document.createElement("td");
+let del=document.createElement("button");
+del.className="danger";del.textContent="حذف الطالب";
+del.onclick=()=>deleteStudent(i);
+action.append(del);row.append(action);
+
+body.append(row);
+});
+
+$("studentCount").textContent=daily.students.length;
+$("maxTotal").textContent=daily.columns.reduce((a,c)=>a+c.max,0);
+
+$("dailyResults").innerHTML="";
+}
+
 function saveAppearance(){
- let bg=document.getElementById("bgColor").value;
- let btn=document.getElementById("buttonColor").value;
- let title=document.getElementById("titleColor").value;
- document.documentElement.style.setProperty("--bg",bg);
- document.documentElement.style.setProperty("--blue",btn);
- document.documentElement.style.setProperty("--silver",title);
- localStorage.setItem("darajati_appearance",JSON.stringify({bg,btn,title}));
- alert("تم حفظ المظهر");
+let a={
+bg:$("bgColor").value,
+btn:$("buttonColor").value,
+title:$("titleColor").value
+};
+applyAppearance(a);
+localStorage.setItem("darajati_appearance",JSON.stringify(a));
+alert("تم حفظ المظهر");
 }
-function resetAppearance(){
- localStorage.removeItem("darajati_appearance");
- location.reload();
+function applyAppearance(a){
+document.documentElement.style.setProperty("--bg",a.bg);
+document.documentElement.style.setProperty("--blue",a.btn);
+document.documentElement.style.setProperty("--silver",a.title);
+$("bgColor").value=a.bg;
+$("buttonColor").value=a.btn;
+$("titleColor").value=a.title;
 }
-function loadAppearance(){
- let a=JSON.parse(localStorage.getItem("darajati_appearance")||"null");
- if(!a)return;
- document.documentElement.style.setProperty("--bg",a.bg);
- document.documentElement.style.setProperty("--blue",a.btn);
- document.documentElement.style.setProperty("--silver",a.title);
- document.getElementById("bgColor").value=a.bg;
- document.getElementById("buttonColor").value=a.btn;
- document.getElementById("titleColor").value=a.title;
-}
-loadAppearance();
+let appearance=JSON.parse(localStorage.getItem("darajati_appearance")||"null");
+if(appearance)applyAppearance(appearance);
+
+renderDaily();
 </script>
 </body>
 </html>
-
