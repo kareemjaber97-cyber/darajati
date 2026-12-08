@@ -338,7 +338,10 @@ let th=document.createElement("th");th.textContent=x;tr.append(th);
 });
 head.append(tr);
 
+let searchValue=$("dailySearch").value.trim().toLowerCase();
+
 daily.students.forEach((s,i)=>{
+if(!s.name.toLowerCase().includes(searchValue)) return;
 let row=document.createElement("tr");
 let name=document.createElement("td");name.textContent=s.name;row.append(name);
 
@@ -382,7 +385,9 @@ $("maxTotal").textContent=daily.columns.reduce((a,c)=>a+c.max,0);
 
 $("dailyResults").innerHTML="";
 }
-
+$("dailySearch").oninput=()=>{
+renderDaily();
+};
 function saveAppearance(){
 let a={
 bg:$("bgColor").value,
