@@ -353,7 +353,21 @@ ${["term1","term2","coursework","final"].includes(f[0])?"readonly":""}
 `;
 
 $("finalClassView").innerHTML=html;
+let total=cls.students.length;
+let passed=cls.students.filter(s=>s.final!==""&&Number(s.final)>=50).length;
+let failed=cls.students.filter(s=>s.final!==""&&Number(s.final)<50).length;
+let completed=passed+failed;
+let percentage=completed?Math.round((passed/completed)*100):0;
 
+$("finalClassView").innerHTML+=`
+<div class="item" style="margin-top:20px;padding:15px">
+<h3>إحصائيات الصف</h3>
+<p>العدد الكلي للطلاب: ${total}</p>
+<p>عدد الناجحين: ${passed}</p>
+<p>عدد الراسبين: ${failed}</p>
+<p>نسبة النجاح: ${percentage}%</p>
+</div>
+`;
 $("addFinalStudent").onclick=()=>{
 let name=prompt("اكتب اسم الطالب:");
 if(!name||!name.trim())return;
