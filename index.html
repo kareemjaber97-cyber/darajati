@@ -183,7 +183,7 @@ document.querySelectorAll(".section").forEach(s=>s.style.display="none");
 function addTeacher(){
 let name=$("teacherName").value.trim();
 if(!name)return alert("اكتب اسم المدرس");
-teachers.push({id:Date.now(),name,records:[]});
+teachers.push({id:Date.now(),name,records:[],classes:[]});
 localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
 $("teacherName").value="";
 renderTeachers();
