@@ -265,7 +265,152 @@ $("finalTeachers").textContent="لا يوجد مدرسون";
 }
 
 
-function addColumn(){
+function renderClassView(){
+let teacher=teachers.find(t=>t.id===currentTeacherId);
+if(!teacher)return;
+
+let cls=teacher.classes.find(c=>c.id===currentClassId);
+if(!cls)return;
+
+if(!Array.isArray(cls.students))cls.students=[];
+
+let fields=[
+["month1","الشهر الأول (فصل أول)"],
+["month2","الشهر الثاني (فصل أول)"],
+["term1","الفصل الأول"],
+["midyear","نصف السنة"],
+["month3","الشهر الأول (فصل ثاني)"],
+["month4","الشهر الثاني (فصل ثاني)"],
+["term2","الفصل الثاني"],
+["coursework","السعي"],
+["exam","درجة الامتحان"],
+["final","الدرجة النهائية"]
+];
+
+function average(a,b){
+if(a===""||b==="")return "";
+return Math.round(((Number(a)+Number(b))/2)*100)/100;
+}
+
+function calculate(s){
+s.term1=average(s.month1,s.month2);
+s.term2=average(s.month3,s.month4);
+
+s.coursework=
+(s.term1!==""&&s.midyear!==""&&s.term2!=="")
+?Math.round(((Number(s.term1)+Number(s.midyear)+Number(s.term2))/3)*100)/100
+:"";
+
+s.final=
+(s.coursework!==""&&s.exam!=="")
+?Math.round(((Number(s.coursework)+Number(s.exam))/2)*100)/100
+:"";
+}
+
+function saveFinal(){
+localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+}
+
+let html=`
+<h3>كشف درجات ${cls.name}</h3>
+<p>المدرس: ${teacher.name}</p>
+<button id="addFinalStudent">+ إضافة طالب</button>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>اسم الطالب</th>
+${fields.map(f=>`<th>${f[1]}</th>`).join("")}
+<th>النتيجة</th>
+<th>إجراء</th>
+</tr>
+</thead>
+<tbody>
+${cls.students.map((s,i)=>{
+calculate(s);
+return `
+<tr>
+<td>${s.name}</td>
+${fields.map(f=>`
+<td>
+<input type="number" min="0" max="100"
+data-student="${i}"
+data-field="${f[0]}"
+value="${s[f[0]]??""}"
+${["term1","term2","coursework","final"].includes(f[0])?"readonly":""}
+>
+</td>`).join("")}
+<td>${s.final===""?"-":Number(s.final)>=50?"ناجح":"راسب"}</td>
+<td>
+<button data-edit="${i}">تعديل</button>
+<button class="danger" data-delete="${i}">حذف</button>
+</td>
+</tr>`;
+}).join("")}
+</tbody>
+</table>
+</div>
+`;
+
+$("finalClassView").innerHTML=html;
+
+$("addFinalStudent").onclick=()=>{
+let name=prompt("اكتب اسم الطالب:");
+if(!name||!name.trim())return;
+
+cls.students.push({
+name:name.trim(),
+month1:"",month2:"",term1:"",
+midyear:"",
+month3:"",month4:"",term2:"",
+coursework:"",exam:"",final:""
+});
+
+saveFinal();
+renderClassView();
+};
+
+$("finalClassView").querySelectorAll("[data-field]").forEach(input=>{
+input.onchange=()=>{
+let s=cls.students[Number(input.dataset.student)];
+let field=input.dataset.field;
+let value=input.value;
+
+if(value!==""&&(!Number.isFinite(Number(value))||Number(value)<0||Number(value)>100)){
+alert("الدرجة يجب أن تكون بين 0 و100");
+input.value=s[field]||"";
+return;
+}
+
+s[field]=value;
+calculate(s);
+saveFinal();
+renderClassView();
+};
+});
+
+$("finalClassView").querySelectorAll("[data-edit]").forEach(btn=>{
+btn.onclick=()=>{
+let i=Number(btn.dataset.edit);
+let name=prompt("تعديل اسم الطالب:",cls.students[i].name);
+if(!name||!name.trim())return;
+cls.students[i].name=name.trim();
+saveFinal();
+renderClassView();
+};
+});
+
+$("finalClassView").querySelectorAll("[data-delete]").forEach(btn=>{
+btn.onclick=()=>{
+let i=Number(btn.dataset.delete);
+if(!confirm("هل تريد حذف هذا الطالب؟"))return;
+cls.students.splice(i,1);
+saveFinal();
+renderClassView();
+};
+});
+}
+  function addColumn(){
 let name=prompt("اكتب اسم العمود:");
 if(name===null || !name.trim()) return;
 
