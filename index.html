@@ -369,7 +369,15 @@ $("finalClassView").innerHTML+=`
 <p>نسبة النجاح: ${percentage}%</p>
 </div>
 `;
-$("addFinalStudent").onclick=()=>{
+$("finalStudentSearch").oninput=()=>{
+let query=$("finalStudentSearch").value.trim().toLowerCase();
+
+$("finalClassView").querySelectorAll("tbody tr").forEach((row,i)=>{
+let name=cls.students[i]?.name||"";
+row.style.display=name.toLowerCase().includes(query)?"":"none";
+});
+};
+  $("addFinalStudent").onclick=()=>{
 let name=prompt("اكتب اسم الطالب:");
 if(!name||!name.trim())return;
 
