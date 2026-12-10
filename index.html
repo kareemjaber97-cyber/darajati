@@ -289,7 +289,7 @@ let fields=[
 
 function average(a,b){
 if(a===""||b==="")return "";
-return Math.round(((Number(a)+Number(b))/2)*100)/100;
+return Math.round((Number(a)+Number(b))/2);
 }
 
 function calculate(s){
@@ -298,12 +298,12 @@ s.term2=average(s.month3,s.month4);
 
 s.coursework=
 (s.term1!==""&&s.midyear!==""&&s.term2!=="")
-?Math.round(((Number(s.term1)+Number(s.midyear)+Number(s.term2))/3)*100)/100
+?Math.round((Number(s.term1)+Number(s.midyear)+Number(s.term2))/3)
 :"";
 
 s.final=
 (s.coursework!==""&&s.exam!=="")
-?Math.round(((Number(s.coursework)+Number(s.exam))/2)*100)/100
+?Math.round((Number(s.coursework)+Number(s.exam))/2)
 :"";
 }
 
