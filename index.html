@@ -162,6 +162,8 @@ footer{text-align:center;color:var(--muted);padding:20px}
 const $=id=>document.getElementById(id);
 
 let teachers=JSON.parse(localStorage.getItem("darajati_teachers")||"[]");
+  let currentTeacherId=null;
+let currentClassId=null;
 let daily=JSON.parse(localStorage.getItem("darajati_daily")||
 '{"name":"","columns":[],"students":[]}');
 
@@ -247,7 +249,9 @@ let b=document.createElement("button");
 b.className="secondary";
 b.textContent="📚 "+c.name;
 b.onclick=()=>{
-alert("تم اختيار الصف: "+c.name);
+currentTeacherId=t.id;
+currentClassId=c.id;
+renderClassView();
 };
 d.appendChild(b);
 });
