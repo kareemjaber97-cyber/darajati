@@ -208,16 +208,56 @@ div.append(name,del);
 $("teacherList").append(div);
 });
 }
+
 function renderFinal(){
 $("finalTeachers").innerHTML="";
+
 teachers.forEach(t=>{
+if(!Array.isArray(t.classes))t.classes=[];
+
 let d=document.createElement("div");
 d.className="item";
-d.textContent=t.name;
+
+let name=document.createElement("strong");
+name.textContent=t.name;
+d.appendChild(name);
+
+let add=document.createElement("button");
+add.textContent="+ إضافة صف";
+add.onclick=()=>{
+let className=prompt("اكتب اسم الصف:");
+if(!className||!className.trim())return;
+
+t.classes.push({
+id:Date.now(),
+name:className.trim(),
+students:[],
+records:[]
+});
+
+localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+renderFinal();
+};
+d.appendChild(add);
+
+t.classes.forEach(c=>{
+let b=document.createElement("button");
+b.className="secondary";
+b.textContent="📚 "+c.name;
+b.onclick=()=>{
+alert("تم اختيار الصف: "+c.name);
+};
+d.appendChild(b);
+});
+
 $("finalTeachers").append(d);
 });
-if(!teachers.length)$("finalTeachers").textContent="لا يوجد مدرسون";
+
+if(!teachers.length){
+$("finalTeachers").textContent="لا يوجد مدرسون";
 }
+}
+
 
 function addColumn(){
 let name=prompt("اكتب اسم العمود:");
