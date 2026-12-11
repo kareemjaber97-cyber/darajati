@@ -380,6 +380,9 @@ let name=cls.students[i]?.name||"";
 row.style.display=name.toLowerCase().includes(query)?"":"none";
 });
 };
+  $("printFinal").onclick=()=>{
+window.print();
+};
   $("addFinalStudent").onclick=()=>{
 let name=prompt("اكتب اسم الطالب:");
 if(!name||!name.trim())return;
