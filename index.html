@@ -48,6 +48,72 @@ td input{width:75px;text-align:center}
 .result{background:#14243d;padding:13px;border-radius:9px;margin-top:12px}
 small{color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:20px}
+  @media print{
+body{
+background:white!important;
+color:black!important;
+}
+
+body *{
+visibility:hidden;
+}
+
+#finalClassView,
+#finalClassView *{
+visibility:visible;
+}
+
+#finalClassView{
+position:absolute;
+top:0;
+right:0;
+width:100%;
+background:white!important;
+color:black!important;
+}
+
+#finalClassView h3,
+#finalClassView p{
+color:black!important;
+}
+
+#finalClassView table{
+width:100%;
+border-collapse:collapse;
+font-size:10px;
+}
+
+#finalClassView th,
+#finalClassView td{
+border:1px solid #555!important;
+color:black!important;
+background:white!important;
+padding:5px 2px;
+text-align:center;
+}
+
+#finalClassView input{
+border:0!important;
+background:transparent!important;
+color:black!important;
+width:35px!important;
+}
+
+#finalClassView button,
+#finalClassView #finalStudentSearch{
+display:none!important;
+}
+
+#finalClassView th:last-child,
+#finalClassView td:last-child{
+display:none!important;
+}
+
+@page{
+size:A4 landscape;
+margin:10mm;
+}
+}
 </style>
 </head>
 <body>
