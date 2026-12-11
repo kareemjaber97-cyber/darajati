@@ -255,10 +255,29 @@ document.querySelectorAll(".section").forEach(s=>s.style.display="none");
 
 function addTeacher(){
 let name=$("teacherName").value.trim();
+let subject=$("teacherSubject").value.trim();
+let school=$("teacherSchool").value.trim();
+let manager=$("teacherManager").value.trim();
+
 if(!name)return alert("اكتب اسم المدرس");
-teachers.push({id:Date.now(),name,records:[],classes:[]});
+
+teachers.push({
+id:Date.now(),
+name:name,
+subject:subject,
+school:school,
+manager:manager,
+records:[],
+classes:[]
+});
+
 localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
+
 $("teacherName").value="";
+$("teacherSubject").value="";
+$("teacherSchool").value="";
+$("teacherManager").value="";
+
 renderTeachers();
 }
 function renderTeachers(){
