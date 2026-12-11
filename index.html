@@ -114,6 +114,104 @@ size:A4 landscape;
 margin:10mm;
 }
 }
+  
+/* تصميم كشف درجات الطلاب */
+.report-header{
+  text-align:center;
+  background:linear-gradient(135deg,#243852,#315b89);
+  color:#fff;
+  padding:22px 12px;
+  border:3px double #c4d0df;
+  border-radius:14px;
+  margin:15px 0;
+  line-height:1.8;
+}
+
+.report-header h2,
+.report-header h3{
+  color:#fff;
+  margin:5px 0;
+}
+
+.report-header hr{
+  border:0;
+  border-top:2px solid #c4d0df;
+  margin:12px 0;
+}
+
+.report-header p{
+  margin:5px;
+  font-weight:bold;
+}
+
+#finalClassView table{
+  border-collapse:collapse;
+  width:100%;
+  background:#fff;
+  color:#111;
+}
+
+#finalClassView th{
+  background:#243852;
+  color:#fff;
+  padding:11px 7px;
+  border:1px solid #c4d0df;
+}
+
+#finalClassView td{
+  padding:9px 5px;
+  border:1px solid #aab5c3;
+  text-align:center;
+}
+
+#finalClassView tbody tr:nth-child(even){
+  background:#edf2f8;
+}
+
+#finalClassView td input{
+  background:#fff;
+  color:#111;
+  border:1px solid #9aaabd;
+  border-radius:6px;
+  padding:8px 3px;
+  text-align:center;
+}
+
+@media print{
+  body{
+    background:#fff!important;
+    color:#000!important;
+  }
+
+  #finalStudentSearch,
+  #addFinalStudent,
+  #printFinal,
+  #finalClassView button{
+    display:none!important;
+  }
+
+  .report-header{
+    background:#fff!important;
+    color:#000!important;
+    border:3px double #222;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+
+  .report-header h2,
+  .report-header h3{
+    color:#000!important;
+  }
+
+  #finalClassView{
+    display:block!important;
+  }
+
+  #finalClassView table{
+    font-size:10px;
+  }
+}
+
 </style>
 </head>
 <body>
