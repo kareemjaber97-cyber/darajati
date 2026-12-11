@@ -400,9 +400,20 @@ localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
 }
 
 let html=`
-<h3>كشف درجات ${cls.name}</h3>
+<div class="report-header">
+<h2>جمهورية العراق</h2>
+<h2>وزارة التربية</h2>
+<h3>مديرية تربية ذي قار</h3>
+<h3>قسم تربية البطحاء</h3>
+<hr>
+<h2>كشف درجات الطلاب</h2>
+<p>اسم المدرس: ${teacher.name}</p>
+<p>المادة: ${teacher.subject||"غير محدد"}</p>
+<p>اسم المدرسة: ${teacher.school||"غير محدد"}</p>
+<p>اسم المدير: ${teacher.manager||"غير محدد"}</p>
+<p>الصف: ${cls.name}</p>
+</div>
 <input type="text" id="finalStudentSearch" placeholder="🔍 ابحث عن اسم الطالب">
-<p>المدرس: ${teacher.name}</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button id="addFinalStudent">+ إضافة طالب</button>
 <button id="printFinal" style="background:#1769aa;color:white">🖨️ طباعة / PDF</button>
