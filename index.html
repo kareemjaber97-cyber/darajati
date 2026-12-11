@@ -514,6 +514,7 @@ let html=`
 <input type="text" id="finalStudentSearch" placeholder="🔍 ابحث عن اسم الطالب">
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button id="addFinalStudent">+ إضافة طالب</button>
+<button id="bulkAddFinalStudents" class="secondary">📋 إضافة أسماء دفعة واحدة</button>
 <button id="printFinal" style="background:#1769aa;color:white">🖨️ طباعة / PDF</button>
 </div>
 <div class="table-wrap">
@@ -595,6 +596,37 @@ coursework:"",exam:"",final:""
 saveFinal();
 renderClassView();
 };
+  
+$("bulkAddFinalStudents").onclick=()=>{
+let text=prompt("اكتب أسماء الطلاب، كل اسم في سطر مستقل:");
+
+if(text===null)return;
+
+let names=text.split(/\r?\n/)
+.map(name=>name.trim())
+.filter(name=>name!=="");
+
+if(!names.length){
+alert("لم تكتب أي أسماء");
+return;
+}
+
+names.forEach(name=>{
+cls.students.push({
+name:name,
+month1:"",month2:"",term1:"",
+midyear:"",
+month3:"",month4:"",term2:"",
+coursework:"",exam:"",final:""
+});
+});
+
+saveFinal();
+renderClassView();
+
+alert("تمت إضافة "+names.length+" طالب بنجاح");
+};
+
 
 $("finalClassView").querySelectorAll("[data-field]").forEach(input=>{
 input.onchange=()=>{
