@@ -406,6 +406,111 @@ body.theme-light{--bg:#e9eef5;--panel:#fff;--panel2:#dce5f0;--blue:#315b89;--sil
 body.theme-light .section,body.theme-light .item{color:#14243d}
 @media(max-width:360px){.icon-grid{gap:7px}.icon-tile{min-height:88px}.icon-tile .tile-symbol{font-size:26px}.icon-tile .tile-label{font-size:11px}}
 
+/* تحسين واجهة درجاتي للوضع العمودي */
+@media screen and (orientation: portrait) {
+  body {
+    padding-bottom: 90px;
+  }
+
+  header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .home-brand {
+    margin: 5px 0 16px;
+    padding: 13px 8px;
+  }
+
+  .home-brand h2 {
+    font-size: 25px;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .icon-tile {
+    min-height: 92px;
+    padding: 10px 5px;
+  }
+
+  .icon-tile .tile-symbol {
+    font-size: 27px;
+  }
+
+  .section {
+    padding: 11px;
+    margin-top: 8px;
+    border-radius: 12px;
+  }
+
+  .section > h2 {
+    font-size: 18px;
+  }
+
+  .section button {
+    max-width: 100%;
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+
+  .table-wrap table {
+    min-width: 760px;
+    width: max-content;
+  }
+
+  #dailyTable {
+    min-width: 650px;
+  }
+
+  #finalClassView table {
+    min-width: 950px;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    white-space: nowrap;
+    padding: 7px 5px;
+  }
+
+  .bottom-nav {
+    left: 7px;
+    right: 7px;
+    bottom: 6px;
+  }
+
+  .bulk-modal {
+    padding: 10px;
+  }
+
+  .bulk-modal-box {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .print-official-head {
+    gap: 5px;
+  }
+}
+
 </style>
   <link rel="manifest" href="./manifest.json">
 </head>
