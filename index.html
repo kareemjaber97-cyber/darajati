@@ -407,6 +407,7 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 @media(max-width:360px){.icon-grid{gap:7px}.icon-tile{min-height:88px}.icon-tile .tile-symbol{font-size:26px}.icon-tile .tile-label{font-size:11px}}
 
 </style>
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 
@@ -1411,5 +1412,13 @@ renderHomeTeachers();
 setTimeout(closeSplash,3200);
 renderDaily();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+  </script>
 </body>
 </html>
