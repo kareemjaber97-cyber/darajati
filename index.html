@@ -511,6 +511,34 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   }
 }
 
+
+/* الواجهة الإعلانية الرئيسية */
+.poster-hero{position:relative;display:flex;align-items:center;gap:12px;min-height:190px;margin:8px 0 14px;padding:17px 14px;overflow:hidden;border:2px solid #e5b72e;border-radius:23px;background:radial-gradient(circle at 80% 15%,#5b1720 0,#1b1015 35%,#090909 78%);box-shadow:0 12px 26px #0009,inset 0 0 22px #f6c64222}
+.poster-hero:before{content:"";position:absolute;inset:7px;border:1px solid #e9bd43;border-radius:17px;pointer-events:none}
+.poster-photo{position:relative;z-index:1;flex:0 0 112px;width:112px;height:142px;border:3px solid #f1c53d;border-radius:15px;background:linear-gradient(145deg,#333,#090909);box-shadow:0 7px 15px #0009;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.poster-photo img{width:100%;height:100%;object-fit:cover}
+#posterPhotoPlaceholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#f6d66b;text-align:center;padding:8px}
+#posterPhotoPlaceholder span{font-size:45px;text-shadow:0 3px 9px #e7b72e}
+#posterPhotoPlaceholder small{font-size:10px;line-height:1.5;color:#fff}
+.poster-copy{position:relative;z-index:1;min-width:0;flex:1;text-align:center}
+.poster-kicker{display:inline-block;padding:5px 13px;border:1px solid #ffdf54;border-radius:8px;background:linear-gradient(120deg,#7b111b,#d51f2a);color:#ffe77c;font-size:15px;font-weight:900;box-shadow:0 4px 0 #590d14}
+.poster-name{margin:9px 0;color:#fff;font-size:clamp(27px,7vw,39px);font-weight:1000;text-shadow:0 3px 0 #9b111c,0 6px 0 #4c0a10,0 0 15px #ffcf42}
+.poster-line{color:#ffdb4b;font-weight:900;font-size:13px}
+.poster-app{margin-top:9px;color:#f6eee0;font-size:11px}
+.poster-math{position:absolute;bottom:5px;left:12px;color:#ffda53;font-size:11px;opacity:.55;direction:ltr}
+.quick-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.quick-tool{margin:0;min-height:76px;border:1px solid #e0b53c;border-radius:15px;background:linear-gradient(145deg,#c51d2a,#690e18 65%,#26090d);box-shadow:0 5px 0 #3d080e,0 9px 15px #0007;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 6px}
+.quick-tool span{font-size:25px;filter:drop-shadow(0 2px 3px #0008)}
+.quick-tool b{font-size:12px;line-height:1.5}
+.quick-tool:active{transform:translateY(3px);box-shadow:0 2px 0 #3d080e}
+#rosters textarea{min-height:125px}
+#rosterStudentsList .roster-row{display:flex;align-items:center;gap:8px;padding:9px;margin:6px 0;background:#17263a;border:1px solid #715a31;border-radius:9px}
+#rosterStudentsList .roster-row span{flex:1}
+#weeklyScheduleTable{min-width:720px}
+#weeklyScheduleTable td input{width:100%;min-width:85px;margin:0;padding:7px;font-size:13px}
+@media(max-width:420px){.poster-hero{gap:8px;padding:13px 9px;min-height:170px}.poster-photo{flex-basis:92px;width:92px;height:125px}.poster-name{font-size:27px}.poster-kicker{font-size:13px}.poster-line{font-size:11px}.poster-app{font-size:10px}}
+@media print{.poster-hero,.quick-tools{display:none!important}}
+
 </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -520,9 +548,9 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   <div class="splash-content">
     <div class="splash-crown">♛</div>
     <div class="splash-rule"></div>
-    <div class="splash-name">كريم</div>
+    <div class="splash-name">درجاتي</div>
     <div class="splash-rule"></div>
-    <div class="splash-title">الأستاذ كريم جابر</div>
+    <div class="splash-title">إدارة درجات الطلاب بسهولة</div>
     <div class="splash-subtitle">تطبيق درجاتي لإدارة درجات الطلاب</div>
     <button class="splash-enter" type="button" onclick="closeSplash()">دخول إلى التطبيق</button>
   </div>
@@ -530,7 +558,7 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 
 <header>
 <div>
-<h1>الأستاذ كريم جابر</h1>
+<h1>درجاتي</h1>
 <small>نظام إدارة وحساب درجات الطلاب</small>
 </div>
 <div style="font-size:30px">📘</div>
@@ -538,7 +566,19 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 
 <main>
 <div id="home">
-  <div class="home-brand"><div class="mini-crown">♛</div><h2>الأستاذ كريم جابر</h2><p>تطبيق درجاتي لإدارة الدرجات</p></div>
+  <div class="poster-hero">
+    <div class="poster-photo" id="posterPhotoBox" onclick="if(event.target.id!=='posterPhotoInput')$('posterPhotoInput').click()" role="button" tabindex="0" aria-label="إضافة الصورة الشخصية">
+      <img id="posterPhoto" alt="الصورة الشخصية" style="display:none">
+      <div id="posterPhotoPlaceholder"><span>✦</span><small>أضف صورتك الشخصية هنا</small></div>
+      <input id="posterPhotoInput" type="file" accept="image/*" hidden onchange="savePosterPhoto(this.files&&this.files[0])">
+    </div>
+    <div class="poster-copy"><div class="poster-kicker">أستاذ الرياضيات</div><div class="poster-name">كريم جابر</div><div class="poster-line">التميز يبدأ من الفهم</div><div class="poster-app">تطبيق درجاتي · إدارة الدرجات والطلاب</div></div>
+    <div class="poster-math">∑　π　√x　 f(x)</div>
+  </div>
+  <div class="quick-tools">
+    <button class="quick-tool" onclick="show('rosters')"><span>👥</span><b>أسماء الطلاب</b></button>
+    <button class="quick-tool" onclick="show('schedule')"><span>📅</span><b>جدول الحصص الأسبوعي</b></button>
+  </div>
   <div id="teacherDashboard">
     <div class="icon-section-title">👨‍🏫 المدرسون</div>
     <div id="homeTeacherGrid" class="icon-grid"></div>
@@ -555,6 +595,34 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
     <button class="icon-action" onclick="show('teachers')">➕ إضافة مدرس</button>
   </div>
 </div>
+
+<section id="rosters" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>👥 أسماء الطلاب</h2>
+<div class="item">
+<label>الصف</label><select id="rosterClassSelect"><option value="">اختر الصف</option></select>
+<div class="icon-toolbar"><button onclick="addRosterClass()">＋ إضافة صف</button><button class="secondary" onclick="renameRosterClass()">✏️ تعديل اسم الصف</button><button class="danger" onclick="deleteRosterClass()">حذف الصف</button></div>
+</div>
+<div class="item">
+<h3>إضافة أسماء الطلاب</h3>
+<input id="rosterSingleName" type="text" placeholder="اكتب اسم طالب واحد">
+<button onclick="addRosterSingle()">إضافة طالب</button>
+<textarea id="rosterBulkNames" rows="5" placeholder="أدخل الأسماء بشكل جماعي، كل اسم في سطر"></textarea>
+<button onclick="addRosterBulk()">إضافة الأسماء دفعة واحدة</button>
+</div>
+<div class="item">
+<div class="icon-toolbar"><button onclick="selectAllRoster(true)">تحديد الكل</button><button class="secondary" onclick="selectAllRoster(false)">إلغاء التحديد</button><button onclick="copyRosterNames()">📋 نسخ المحدد</button><button class="secondary" onclick="copyRosterAll()">نسخ جميع الأسماء</button></div>
+<div id="rosterStudentsList"></div>
+</div>
+</section>
+
+<section id="schedule" class="section">
+<button class="secondary" onclick="home()">↩ الرئيسية</button>
+<h2>📅 جدول الحصص الأسبوعي</h2>
+<p><small>خمسة أيام دراسية، وست حصص في كل يوم. تُحفظ التعديلات تلقائياً على هذا الهاتف.</small></p>
+<div class="table-wrap"><table id="weeklyScheduleTable"><thead><tr><th>اليوم</th><th>الحصة 1</th><th>الحصة 2</th><th>الحصة 3</th><th>الحصة 4</th><th>الحصة 5</th><th>الحصة 6</th></tr></thead><tbody></tbody></table></div>
+<div class="icon-toolbar"><button onclick="printWeeklySchedule()">🖨️ طباعة الجدول</button><button class="secondary" onclick="clearWeeklySchedule()">مسح الجدول</button></div>
+</section>
 
 <section id="daily" class="section">
 <button class="secondary" onclick="home()">↩ الرئيسية</button>
@@ -696,7 +764,7 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   <button type="button" data-nav="settings" onclick="show('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.9z"/></svg><span>الإعدادات</span></button>
 </nav>
 <div id="textEntryModal" class="bulk-modal" role="dialog" aria-modal="true"><div class="bulk-modal-box"><h3 id="textEntryTitle">إدخال البيانات</h3><input id="textEntryValue" type="text"><div class="bulk-modal-actions"><button id="textEntryOk">موافق</button><button id="textEntryCancel" class="secondary">إلغاء</button></div></div></div>
-<footer><span class="brand-home">الأستاذ كريم جابر</span> · درجاتي © 2026</footer>
+<footer>درجاتي © 2026</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -783,6 +851,8 @@ setActiveNav(id);
 if(id==="daily"){setupDailyManager();if(!activeDailySheetId)daily={name:"",columns:[],students:[]};renderDaily();}
 if(id==="teachers")renderTeachers();
 if(id==="final")renderFinal();
+if(id==="rosters")renderRosters();
+if(id==="schedule")renderWeeklySchedule();
 if(id==="settings"){const lm=$("languageMode");if(lm)lm.value=localStorage.getItem("darajati_language")||"ar";const fc=$("fontColor");if(fc)fc.value=localStorage.getItem("darajati_font_color")||"#f1f5fa";const tm=$("themeMode");if(tm)tm.value=localStorage.getItem("darajati_ui_theme")||"navy";}
 }
 function home(){
@@ -1463,8 +1533,42 @@ if(!allowed.includes(theme))theme="bw";
 document.body.classList.remove("print-theme-bw","print-theme-redgreen","print-theme-bluesilver");
 document.body.classList.add("print-theme-"+theme);
 }
+
+// أسماء الطلاب المستقلة
+let rosters=JSON.parse(localStorage.getItem("darajati_rosters")||"[]");
+let selectedRosterId=localStorage.getItem("darajati_active_roster")||"";
+function saveRosters(){localStorage.setItem("darajati_rosters",JSON.stringify(rosters));}
+function currentRoster(){return rosters.find(x=>String(x.id)===String(selectedRosterId));}
+function renderRosters(){
+ const sel=$("rosterClassSelect");if(!sel)return;
+ sel.innerHTML='<option value="">اختر الصف</option>'+rosters.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
+ if(rosters.some(r=>String(r.id)===String(selectedRosterId)))sel.value=selectedRosterId;
+ sel.onchange=()=>{selectedRosterId=sel.value;localStorage.setItem("darajati_active_roster",selectedRosterId);renderRosterNames();};
+ renderRosterNames();
+}
+async function addRosterClass(){const n=await askText("اكتب اسم الصف الجديد:");if(!n||!n.trim())return;const r={id:Date.now(),name:n.trim(),students:[]};rosters.push(r);selectedRosterId=String(r.id);saveRosters();localStorage.setItem("darajati_active_roster",selectedRosterId);renderRosters();}
+async function renameRosterClass(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const n=await askText("تعديل اسم الصف:",r.name);if(!n||!n.trim())return;r.name=n.trim();saveRosters();renderRosters();}
+function deleteRosterClass(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");if(!confirm("حذف الصف وأسماء طلابه؟"))return;rosters=rosters.filter(x=>String(x.id)!==String(r.id));selectedRosterId="";saveRosters();localStorage.removeItem("darajati_active_roster");renderRosters();}
+function renderRosterNames(){const box=$("rosterStudentsList"),r=currentRoster();if(!box)return;if(!r){box.innerHTML="<small>اختر صفاً أو أضف صفاً جديداً لعرض الأسماء.</small>";return;}if(!Array.isArray(r.students))r.students=[];box.innerHTML=r.students.map((n,i)=>`<label class="roster-row"><input type="checkbox" class="roster-check" value="${i}" style="width:auto;min-height:0;margin:0"><span>${escapeHtml(n)}</span><button class="danger" type="button" onclick="deleteRosterStudent(${i})">حذف</button></label>`).join("")||"<small>لا توجد أسماء في هذا الصف بعد.</small>";}
+function addRosterSingle(){const r=currentRoster(),i=$("rosterSingleName");if(!r)return alert("اختر الصف أولاً.");const n=i.value.trim();if(!n)return alert("اكتب اسم الطالب.");r.students.push(n);i.value="";saveRosters();renderRosterNames();}
+function addRosterBulk(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const names=$("rosterBulkNames").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!names.length)return alert("أدخل الأسماء، كل اسم في سطر.");r.students.push(...names);$("rosterBulkNames").value="";saveRosters();renderRosterNames();alert("تمت إضافة "+names.length+" اسماً.");}
+function deleteRosterStudent(i){const r=currentRoster();if(!r)return;if(!confirm("حذف هذا الاسم؟"))return;r.students.splice(i,1);saveRosters();renderRosterNames();}
+function selectAllRoster(v){document.querySelectorAll(".roster-check").forEach(c=>c.checked=v);}
+async function copyTextSafe(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);}else{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}alert("تم نسخ الأسماء. يمكنك لصقها في المكان المطلوب.");}catch(e){alert("تعذر النسخ تلقائياً. حاول مرة أخرى.");}}
+function copyRosterNames(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const ids=[...document.querySelectorAll(".roster-check:checked")].map(x=>Number(x.value));if(!ids.length)return alert("حدد اسماً واحداً على الأقل.");copyTextSafe(ids.map(i=>r.students[i]).join("\n"));}
+function copyRosterAll(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");if(!r.students.length)return alert("لا توجد أسماء لنسخها.");copyTextSafe(r.students.join("\n"));}
+
+// جدول الحصص الأسبوعي
+const scheduleDays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
+let weeklySchedule=JSON.parse(localStorage.getItem("darajati_weekly_schedule")||"{}");
+function renderWeeklySchedule(){const body=$("weeklyScheduleTable")?.querySelector("tbody");if(!body)return;body.innerHTML=scheduleDays.map(day=>`<tr><th>${day}</th>${Array.from({length:6},(_,i)=>`<td><input type="text" aria-label="${day} الحصة ${i+1}" placeholder="المادة" value="${escapeHtml((weeklySchedule[day]||[])[i]||"")}" data-day="${day}" data-period="${i}"></td>`).join("")}</tr>`).join("");body.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{const d=inp.dataset.day,i=Number(inp.dataset.period);if(!weeklySchedule[d])weeklySchedule[d]=Array(6).fill("");weeklySchedule[d][i]=inp.value.trim();localStorage.setItem("darajati_weekly_schedule",JSON.stringify(weeklySchedule));});}
+function clearWeeklySchedule(){if(!confirm("مسح جميع مواد جدول الحصص؟"))return;weeklySchedule={};localStorage.setItem("darajati_weekly_schedule","{}");renderWeeklySchedule();}
+function printWeeklySchedule(){window.print();}
+function savePosterPhoto(file){if(!file)return;if(!file.type.startsWith("image/"))return alert("اختر صورة صالحة.");if(file.size>8*1024*1024)return alert("اختر صورة أقل من 8 ميغابايت.");const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),scale=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);const data=c.toDataURL("image/jpeg",.8);try{localStorage.setItem("darajati_poster_photo",data);showPosterPhoto(data);}catch(e){alert("مساحة التخزين غير كافية للصورة. اختر صورة أصغر.");}};im.onerror=()=>alert("تعذر فتح الصورة.");im.src=rd.result;};rd.readAsDataURL(file);}
+function showPosterPhoto(data){const im=$("posterPhoto"),ph=$("posterPhotoPlaceholder");if(!im||!ph)return;if(data){im.src=data;im.style.display="block";ph.style.display="none";}}
+
 function downloadBackup(){
-const payload={app:"درجاتي",version:1,createdAt:new Date().toISOString(),daily:daily,teachers:teachers,appearance:localStorage.getItem("darajati_appearance")||null};
+const payload={app:"درجاتي",version:2,createdAt:new Date().toISOString(),daily:daily,teachers:teachers,rosters:rosters,weeklySchedule:weeklySchedule,posterPhoto:localStorage.getItem("darajati_poster_photo")||null,appearance:localStorage.getItem("darajati_appearance")||null};
 const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
 const url=URL.createObjectURL(blob);const a=document.createElement("a");
 a.href=url;a.download="نسخة-احتياطية-درجاتي-"+new Date().toISOString().slice(0,10)+".json";
@@ -1482,6 +1586,11 @@ reader.onload=()=>{
   if(!confirm("سيتم استبدال البيانات الحالية ببيانات النسخة الاحتياطية. يُفضّل تنزيل نسخة من بياناتك الحالية أولاً. هل تريد المتابعة؟"))return;
   try{
     daily=data.daily;teachers=data.teachers;
+    rosters=Array.isArray(data.rosters)?data.rosters:[];
+    weeklySchedule=data.weeklySchedule&&typeof data.weeklySchedule==="object"?data.weeklySchedule:{};
+    localStorage.setItem("darajati_rosters",JSON.stringify(rosters));
+    localStorage.setItem("darajati_weekly_schedule",JSON.stringify(weeklySchedule));
+    if(data.posterPhoto)localStorage.setItem("darajati_poster_photo",data.posterPhoto);else localStorage.removeItem("darajati_poster_photo");
     localStorage.setItem("darajati_daily",JSON.stringify(daily));
     localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
     if(data.appearance)localStorage.setItem("darajati_appearance",data.appearance);else localStorage.removeItem("darajati_appearance");
@@ -1513,6 +1622,8 @@ if(appearance)applyAppearance(appearance);
 changeLanguage(localStorage.getItem("darajati_language")||"ar");
 applyUiTheme(localStorage.getItem("darajati_ui_theme")||"navy");
 renderHomeTeachers();
+renderRosters();
+showPosterPhoto(localStorage.getItem("darajati_poster_photo"));
 
 setTimeout(closeSplash,3200);
 renderDaily();
