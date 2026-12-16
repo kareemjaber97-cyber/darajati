@@ -122,6 +122,14 @@ footer{text-align:center;color:var(--muted);padding:20px}
     display:block!important;position:absolute!important;top:0!important;right:0!important;
     width:100%!important;background:#fff!important;color:#000!important;padding:12px!important
   }
+  body.print-final #finalClassView > :not(#finalPrintPages){display:none!important}
+  body.print-final #finalPrintPages{display:block!important;visibility:visible!important;position:absolute!important;top:0!important;right:0!important;width:100%!important;background:#fff!important;color:#000!important}
+  body.print-final #finalPrintPages *{visibility:visible!important}
+  body.print-final .print-page-break{break-before:page;page-break-before:always}
+  body.print-final .print-page table,body.print-daily .print-page table{width:100%!important;border-collapse:collapse!important;table-layout:fixed!important}
+  body.print-final .print-page,body.print-daily .print-page{break-inside:avoid;page-break-inside:avoid;background:#fff!important;color:#000!important}
+  body.print-daily #dailyPrintArea .print-page-break{break-before:page;page-break-before:always}
+  body.print-daily #dailyPrintArea .daily-page-stats{margin-top:14px;padding:12px;border:2px solid #333;text-align:center;color:#000!important;background:#fff!important}
   body.print-final #finalClassView,
   body.print-daily #dailyPrintArea{
     display:block!important;position:absolute!important;top:0!important;
@@ -1144,11 +1152,25 @@ row.style.display=name.toLowerCase().includes(query)?"":"none";
 };
   $("printFinal").onclick=()=>{
   applyPrintTheme($("printThemeFinal")?.value||"bw");
-  const table=$("finalClassView").querySelector("table");
-  if(table)table.querySelectorAll("input[data-field]").forEach(inp=>{const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";inp.replaceWith(span);});
-  document.body.classList.remove("print-daily");
-  document.body.classList.add("print-final");
-  window.print();
+  const host=$("finalClassView"), original=host.querySelector("table"), stats=$("classStats");
+  if(!original)return;
+  const old=$("finalPrintPages");if(old)old.remove();
+  const rows=Array.from(original.querySelectorAll("tbody tr"));
+  const head=original.querySelector("thead").cloneNode(true);
+  const pages=document.createElement("div");pages.id="finalPrintPages";
+  const heading=host.querySelector(".report-header");
+  for(let offset=0;offset<rows.length;offset+=35){
+    const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
+    if(offset===0&&heading)page.appendChild(heading.cloneNode(true));
+    else {const label=document.createElement("h3");label.textContent="تكملة كشف درجات الطلاب";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
+    const table=original.cloneNode(false);table.appendChild(head.cloneNode(true));
+    const body=document.createElement("tbody");
+    rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input[data-field]");copy.querySelectorAll("input[data-field]").forEach((inp,j)=>{const live=originalInputs[j];if(live)inp.value=live.value;const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";inp.replaceWith(span);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
+    table.appendChild(body);page.appendChild(table);pages.appendChild(page);
+  }
+  if(stats){const statCopy=stats.cloneNode(true);statCopy.querySelectorAll("button").forEach(b=>b.remove());const target=rows.length>35?pages.children[1]:pages.children[0];if(target)target.appendChild(statCopy);}
+  host.prepend(pages);
+  document.body.classList.remove("print-daily","print-stats");document.body.classList.add("print-final");window.print();
 };
 $("printClassStats").onclick=()=>{
   applyPrintTheme($("printThemeFinal")?.value||"bw");
@@ -1430,30 +1452,28 @@ $("maxTotal").textContent=daily.columns.reduce((a,c)=>a+c.max,0);
 $("dailyResults").innerHTML="";
 
   $("printDaily").onclick=()=>{
-    $("dailySearch").value="";
-    renderDaily();
-    const area=$("dailyPrintArea");
-    const table=$("dailyTable").cloneNode(true);
-    table.querySelectorAll("input").forEach(input=>{
-      const value=document.createElement("span");
-      value.textContent=localDigits(input.value||"—",$("digitModeDaily")?.value||"arab");
-      input.replaceWith(value);
-    });
-    table.querySelectorAll("tbody tr").forEach(row=>{
-      if(row.lastElementChild)row.lastElementChild.remove();
-    });
-    area.innerHTML=`
-      <div class="daily-print-heading">
-        <div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong>كشف النظام اليومي</div></div><h2>كشف درجات النظام اليومي</h2>
-        <h3>${daily.name||"كشف درجات"}</h3>
-        <p>عدد الطلاب: ${daily.students.length}</p>
-        <p>مجموع الدرجات العظمى: ${daily.columns.reduce((a,c)=>a+Number(c.max||0),0)}</p>
-      </div>`;
-    area.appendChild(table);
+    $("dailySearch").value="";renderDaily();
+    const area=$("dailyPrintArea"), source=$("dailyTable");
+    area.innerHTML="";
+    const maxTotal=daily.columns.reduce((a,c)=>a+Number(c.max||0),0);
+    const passed=daily.students.filter(st=>calculate(st)>=maxTotal/2).length;
+    const failed=daily.students.length-passed;
+    const pct=daily.students.length?Math.round(passed/daily.students.length*100):0;
+    const heading=document.createElement("div");heading.className="daily-print-heading";
+    heading.innerHTML=`<div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong>كشف النظام اليومي</div></div><h2>كشف درجات النظام اليومي</h2><h3>${daily.name||"كشف درجات"}</h3><p>مجموع الدرجات العظمى: ${maxTotal}</p>`;
+    const rows=Array.from(source.querySelectorAll("tbody tr"));
+    const head=source.querySelector("thead").cloneNode(true);
+    for(let offset=0;offset<rows.length;offset+=35){
+      const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
+      if(offset===0)page.appendChild(heading.cloneNode(true));
+      else {const label=document.createElement("h3");label.textContent="تكملة كشف النظام اليومي";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
+      const table=source.cloneNode(false);table.appendChild(head.cloneNode(true));const body=document.createElement("tbody");
+      rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input");copy.querySelectorAll("input").forEach((input,j)=>{if(originalInputs[j])input.value=originalInputs[j].value;const value=document.createElement("span");value.textContent=localDigits(input.value||"—",$("digitModeDaily")?.value||"arab");input.replaceWith(value);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
+      table.appendChild(body);page.appendChild(table);area.appendChild(page);
+    }
+    if(rows.length){const stats=document.createElement("div");stats.className="daily-page-stats";stats.innerHTML=`<strong>الإحصائية العامة</strong><p>العدد الكلي: ${daily.students.length}　 |　 الناجحون: ${passed}　 |　 الراسبون: ${failed}　 |　 نسبة النجاح: ${pct}%</p>`;const target=rows.length>35?area.children[1]:area.children[0];if(target)target.appendChild(stats);}
     applyPrintTheme($("printThemeDaily")?.value||"bw");
-    document.body.classList.remove("print-final");
-    document.body.classList.add("print-daily");
-    window.print();
+    document.body.classList.remove("print-final");document.body.classList.add("print-daily");window.print();
   };
 }
 $("dailySearch").oninput=()=>{
