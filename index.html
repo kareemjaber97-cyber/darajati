@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -58,10 +57,11 @@ display:flex;justify-content:space-between;align-items:center}
 header h1{margin:0;color:#f2d58a;font-family:Georgia,serif;font-size:28px;letter-spacing:1px;text-shadow:0 2px 0 #000,0 0 14px #b58a3c}
 .brand-home{font-family:Georgia,serif;font-size:25px;font-weight:900;color:#f2d58a;text-shadow:0 2px 0 #000,0 0 14px #b58a3c}
 input,textarea,select{display:block;width:100%;min-height:44px;background:#101d30;color:white;border:1px solid #7892b2;border-radius:9px;padding:11px;margin:7px 0;font:16px Tahoma,Arial,sans-serif}
-.print-official-head{display:flex;justify-content:space-between;gap:9px;align-items:stretch;margin:0 0 7px;direction:rtl;border:3px double #315b89;border-radius:15px;padding:7px;background:linear-gradient(135deg,#eef3f9,#fffaf0)}
-.print-official-box{border:2px solid #315b89;border-radius:11px;padding:7px 10px;background:#f2f6fb;color:#17263b;flex:1;text-align:center;line-height:1.45;font-weight:900;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.print-official-box.left{border-color:#a17b39;background:#fffaf0}.print-official-box strong{display:block;font-size:22px;color:#17365a;font-weight:900;margin-bottom:2px}
-.print-official-box span{display:block;font-size:18px;font-weight:900;line-height:1.45}
+.print-official-head{display:flex;justify-content:space-between;gap:8px;align-items:stretch;margin:0 0 5px;direction:rtl;border:2px solid #315b89;border-radius:10px;padding:4px 6px;background:linear-gradient(135deg,#eef3f9,#fffaf0)}
+.print-official-box{border:1px solid #315b89;border-radius:7px;padding:3px 7px;background:#f2f6fb;color:#17263b;flex:1;text-align:center;line-height:1.25;font-weight:800;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.print-official-box.left{border-color:#a17b39;background:#fffaf0}
+.print-official-box strong{display:block;font-size:14px;color:#17365a;font-weight:900;margin-bottom:1px}
+.print-official-box span{display:block;font-size:12px;font-weight:800;line-height:1.25}
 .fail-grade{color:#c90018!important;text-decoration:underline;text-decoration-thickness:2px;font-weight:900}
 main{padding:15px;max-width:950px;margin:auto}
 h2{color:var(--silver)}
@@ -96,151 +96,171 @@ footer{text-align:center;color:var(--muted);padding:20px}
 .teacher-logo-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .teacher-logo-controls input[type=file]{max-width:100%;background:transparent}
 .report-logo{max-width:110px;max-height:90px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;margin:0 auto 8px;display:block}
-  @media print{
-  body{background:#fff!important;color:#000!important;padding-bottom:0!important}
+
+@media print{
+  body{background:#fff!important;color:#000!important;padding-bottom:0!important;margin:0!important}
   header,footer,.bottom-nav,#appSplash{display:none!important}
-  body.print-theme-redgreen #finalClassView th,
-  body.print-theme-redgreen #dailyPrintArea th{background:#b83b45!important;color:#fff!important}
-  body.print-theme-redgreen #finalClassView tr:nth-child(even) td,
-  body.print-theme-redgreen #dailyPrintArea tr:nth-child(even) td{background:#e7f2e8!important}
-  body.print-theme-bluesilver #finalClassView th,
-  body.print-theme-bluesilver #dailyPrintArea th{background:#315b89!important;color:#fff!important}
-  body.print-theme-bluesilver #finalClassView tr:nth-child(even) td,
-  body.print-theme-bluesilver #dailyPrintArea tr:nth-child(even) td{background:#e8eef5!important}
-  body.print-theme-bw #finalClassView th,
-  body.print-theme-bw #dailyPrintArea th{background:#e5e5e5!important;color:#000!important}
-  body.print-theme-bw #finalClassView tr:nth-child(even) td,
-  body.print-theme-bw #dailyPrintArea tr:nth-child(even) td{background:#f5f5f5!important}
   body *{visibility:hidden!important}
+
   body.print-stats #classStats,
   body.print-stats #classStats *,
   body.print-final #finalClassView,
   body.print-final #finalClassView *,
   body.print-daily #dailyPrintArea,
   body.print-daily #dailyPrintArea *{visibility:visible!important}
+
   body.print-stats #classStats{
-    display:block!important;position:absolute!important;top:0!important;right:0!important;
-    width:100%!important;background:#fff!important;color:#000!important;padding:12px!important
+    display:block!important;position:static!important;
+    width:100%!important;background:#fff!important;color:#000!important;padding:8px!important
   }
+
   body.print-final #finalClassView > :not(#finalPrintPages){display:none!important}
-  body.print-final #finalPrintPages{display:block!important;visibility:visible!important;position:absolute!important;top:0!important;right:0!important;width:100%!important;background:#fff!important;color:#000!important}
+  body.print-final #finalPrintPages{
+    display:block!important;visibility:visible!important;
+    position:static!important;width:100%!important;background:#fff!important;color:#000!important
+  }
   body.print-final #finalPrintPages *{visibility:visible!important}
-  body.print-final .print-page-break{break-before:page;page-break-before:always}
-  body.print-final .print-page table,body.print-daily .print-page table{width:100%!important;border-collapse:collapse!important;table-layout:fixed!important}
-  body.print-final .print-page,body.print-daily .print-page{break-inside:avoid;page-break-inside:avoid;background:#fff!important;color:#000!important}
-  body.print-daily #dailyPrintArea .print-page-break{break-before:page;page-break-before:always}
-  body.print-daily #dailyPrintArea .daily-page-stats{margin-top:14px;padding:12px;border:2px solid #333;text-align:center;color:#000!important;background:#fff!important}
-  body.print-final #finalClassView,
+
   body.print-daily #dailyPrintArea{
-    display:block!important;position:absolute!important;top:0!important;
-    right:0!important;width:100%!important;background:#fff!important;color:#000!important
+    display:block!important;position:static!important;
+    width:100%!important;background:#fff!important;color:#000!important
   }
-  body.print-final #finalClassView table{
-    width:100%!important;border-collapse:collapse!important;
-    table-layout:fixed!important;font-size:17px!important
+
+  .print-page-break{break-before:page!important;page-break-before:always!important}
+  .print-page{
+    break-inside:avoid!important;page-break-inside:avoid!important;
+    background:#fff!important;color:#000!important;width:100%!important
   }
-  body.print-final #finalClassView th:first-child,
-  body.print-final #finalClassView td:first-child{width:19%!important;white-space:nowrap!important}
-  body.print-final #finalClassView th:nth-child(n+2):nth-child(-n+11),
-  body.print-final #finalClassView td:nth-child(n+2):nth-child(-n+11){width:6.1%!important}
-  body.print-final #finalClassView th:nth-child(12),
-  body.print-final #finalClassView td:nth-child(12){width:8%!important}
-  body.print-final #finalClassView th:last-child,
-  body.print-final #finalClassView td:last-child{width:12%!important}
-  body.print-daily #dailyPrintArea table{
-    width:100%!important;border-collapse:collapse!important;font-size:10px!important
-  }
-  body.print-final #finalClassView th,
-  body.print-final #finalClassView td{
-    font-size:17px!important;padding:7px 2px!important;
-    line-height:1.35!important;overflow-wrap:anywhere!important
-  }
-  body.print-final .print-official-head{
-    margin:0 0 5px!important;padding:5px!important;gap:7px!important;
-    border:3px double #315b89!important;border-radius:12px!important
-  }
-  body.print-final .print-official-box{
-    font-size:19px!important;line-height:1.35!important;
-    padding:6px 8px!important;font-weight:900!important;min-height:0!important
-  }
-  body.print-final .print-official-box strong{
-    font-size:23px!important;font-weight:900!important;margin-bottom:2px!important
-  }
-  body.print-final .print-official-box span{font-size:19px!important;line-height:1.35!important;font-weight:900!important}
-  body.print-final .report-logo{max-width:55px!important;max-height:42px!important;margin:0 auto 3px!important;padding:2px!important}
-  body.print-final .report-header h2{font-size:20px!important;margin:3px 0!important}
-  body.print-final .report-header{
-    font-size:19px!important;line-height:1.8!important
-  }
-  body.print-final .report-header h2,
-  body.print-final .report-header h3{
-    font-size:22px!important;font-weight:900!important
-  }
-  body.print-final .report-header p{
-    font-size:18px!important;font-weight:800!important
-  }
-  body.print-final #finalClassView th{
-    white-space:normal!important;font-weight:900!important
-  }
-  body.print-final #finalClassView td:first-child{
-    white-space:nowrap!important;overflow:visible!important;
-    font-size:17px!important;font-weight:800!important
-  }
-  body.print-final #classStats .stats-grid{
-    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    gap:6px!important
-  }
-  body.print-final #classStats .stats-box{
-    padding:8px 3px!important;border:1px solid #555!important;
+
+  /* تصغير الترويسة العلوية لإتاحة مساحة للأسماء */
+  .print-official-head{
+    margin:0 0 3px!important;padding:2px 5px!important;gap:5px!important;
+    border:1.5px solid #222!important;border-radius:6px!important;
     background:#fff!important;color:#000!important
   }
-  body.print-final #classStats .stats-box small{font-size:14px!important;color:#000!important}
-  body.print-final #classStats .stats-box h2{font-size:19px!important;margin:5px 0!important}
-  body.print-final #finalClassView th,
-  body.print-final #finalClassView td,
-  body.print-daily #dailyPrintArea th,
-  body.print-daily #dailyPrintArea td{
-    border:1px solid #555!important;color:#000!important;background:#fff!important;
-    padding:5px 3px!important;text-align:center!important
+  .print-official-box{
+    padding:2px 5px!important;line-height:1.15!important;
+    border:1px solid #444!important;border-radius:4px!important;
+    background:#fff!important;color:#000!important
   }
-  body.print-stats #classStats button,
-  body.print-stats #classStats select,
-  body.print-final #finalClassView button,
-  body.print-final #finalStudentSearch,
-  body.print-final #addFinalStudent,
-  body.print-final #printFinal{display:none!important}
-  body.print-final #finalClassView th:last-child,
-  body.print-final #finalClassView td:last-child,
-  body.print-daily #dailyPrintArea th:last-child,
-  body.print-daily #dailyPrintArea td:last-child{display:none!important}
-  body.print-stats #classStats .stats-title,
-  body.print-stats #classStats p,
-  body.print-stats #classStats h3{color:#000!important}
-  body.print-stats #classStats .stats-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
-  body.print-stats #classStats .stats-box{border:1px solid #555!important;background:#fff!important;color:#000!important;padding:12px!important;text-align:center!important}
-  body.print-final .report-header{
-    background:#fff!important;color:#000!important;border:3px double #222!important;
+  .print-official-box strong{font-size:11px!important;margin-bottom:0!important;color:#000!important}
+  .print-official-box span{font-size:10px!important;line-height:1.15!important;color:#000!important}
+  .report-logo{max-width:28px!important;max-height:22px!important;margin:0 auto 1px!important;padding:0!important}
+  .report-header{
+    padding:2px 5px!important;margin:0 0 3px!important;
+    border:1.5px solid #222!important;border-radius:6px!important;
+    background:#fff!important;color:#000!important;line-height:1.2!important;
     print-color-adjust:exact;-webkit-print-color-adjust:exact
   }
-  body.print-final .report-header h2,
-  body.print-final .report-header h3,
-  body.print-final .report-header p{color:#000!important}
-  body.print-final #finalClassView select,
-  body.print-final #finalClassView label{display:none!important}
-  body.print-theme-redgreen #finalClassView th,
+  .report-header h2,.report-header h3,.report-header p{
+    font-size:11px!important;margin:0!important;line-height:1.2!important;color:#000!important
+  }
+  .daily-print-heading{
+    padding:2px 5px!important;margin:0 0 3px!important;
+    border:1.5px solid #222!important;border-radius:6px!important;
+    background:#fff!important;color:#000!important;line-height:1.2!important
+  }
+  .daily-print-heading h2,.daily-print-heading h3,.daily-print-heading p{
+    font-size:11px!important;margin:0!important;line-height:1.2!important;color:#000!important
+  }
+
+  /* جدول الكشف النهائي: تقليل عرض الأعمدة وتكبير خط الأسماء والأرقام */
+  body.print-final #finalPrintPages table{
+    width:100%!important;min-width:0!important;
+    border-collapse:collapse!important;table-layout:fixed!important
+  }
+  body.print-final #finalPrintPages th{
+    font-size:10.5px!important;padding:2px 1px!important;line-height:1.15!important;
+    font-weight:900!important;white-space:normal!important;overflow-wrap:anywhere!important;
+    border:1px solid #333!important;color:#000!important
+  }
+  body.print-final #finalPrintPages td{
+    font-size:14px!important;padding:1.5px 2px!important;line-height:1.15!important;
+    font-weight:800!important;text-align:center!important;
+    border:1px solid #333!important;color:#000!important
+  }
+  /* عمود التسلسل */
+  body.print-final #finalPrintPages th:nth-child(1),
+  body.print-final #finalPrintPages td:nth-child(1){
+    width:4%!important;font-size:12.5px!important;padding:1.5px 1px!important
+  }
+  /* عمود اسم الطالب: أوسع وخط أكبر */
+  body.print-final #finalPrintPages th:nth-child(2),
+  body.print-final #finalPrintPages td:nth-child(2){
+    width:27%!important;font-size:15.5px!important;font-weight:900!important;
+    text-align:right!important;padding:1.5px 4px!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+  }
+  /* أعمدة الدرجات العشرة */
+  body.print-final #finalPrintPages th:nth-child(n+3):nth-child(-n+12),
+  body.print-final #finalPrintPages td:nth-child(n+3):nth-child(-n+12){
+    width:5.5%!important;font-size:13.5px!important;padding:1.5px 1px!important
+  }
+  /* عمود النتيجة */
+  body.print-final #finalPrintPages th:nth-child(13),
+  body.print-final #finalPrintPages td:nth-child(13){
+    width:14%!important;font-size:13.5px!important;padding:1.5px 2px!important
+  }
+
+  /* جدول الكشف اليومي: تقليل عرض الأعمدة وتكبير خط الأسماء والأرقام */
+  body.print-daily #dailyPrintArea table{
+    width:100%!important;min-width:0!important;
+    border-collapse:collapse!important;table-layout:fixed!important
+  }
+  body.print-daily #dailyPrintArea th{
+    font-size:10.5px!important;padding:2px 1px!important;line-height:1.15!important;
+    font-weight:900!important;border:1px solid #333!important;color:#000!important
+  }
+  body.print-daily #dailyPrintArea td{
+    font-size:13.5px!important;padding:1.5px 2px!important;line-height:1.15!important;
+    font-weight:800!important;text-align:center!important;
+    border:1px solid #333!important;color:#000!important
+  }
+  body.print-daily #dailyPrintArea th:first-child,
+  body.print-daily #dailyPrintArea td:first-child{
+    width:28%!important;font-size:15px!important;font-weight:900!important;
+    text-align:right!important;padding:1.5px 4px!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+  }
+
+  /* الإحصائيات والعدد الكلي والنسبة في الأسفل */
+  .print-bottom-stats{
+    margin-top:4px!important;padding:4px 8px!important;
+    border:1.5px solid #222!important;border-radius:6px!important;
+    background:#fff!important;color:#000!important;
+    break-inside:avoid!important;page-break-inside:avoid!important
+  }
+  .print-bottom-stats .stats-grid{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important
+  }
+  .print-bottom-stats .stats-box{
+    padding:2px 4px!important;border:1px solid #444!important;border-radius:4px!important;
+    background:#fff!important;color:#000!important;text-align:center!important
+  }
+  .print-bottom-stats .stats-box small{font-size:10px!important;color:#000!important;display:block!important}
+  .print-bottom-stats .stats-box h2,.print-bottom-stats .stats-box strong{
+    font-size:13px!important;margin:1px 0!important;color:#000!important;display:block!important
+  }
+  .print-bottom-stats p{font-size:10.5px!important;margin:2px 0 0!important;color:#000!important;text-align:center!important}
+  .print-manager-sign{margin-top:4px!important;font-size:11px!important;color:#000!important}
+
+  /* ألوان الثيمات عند الطباعة */
+  body.print-theme-redgreen #finalPrintPages th,
   body.print-theme-redgreen #dailyPrintArea th{background:#b83b45!important;color:#fff!important}
-  body.print-theme-redgreen #finalClassView tr:nth-child(even) td,
+  body.print-theme-redgreen #finalPrintPages tr:nth-child(even) td,
   body.print-theme-redgreen #dailyPrintArea tr:nth-child(even) td{background:#e7f2e8!important}
-  body.print-theme-bluesilver #finalClassView th,
+  body.print-theme-bluesilver #finalPrintPages th,
   body.print-theme-bluesilver #dailyPrintArea th{background:#315b89!important;color:#fff!important}
-  body.print-theme-bluesilver #finalClassView tr:nth-child(even) td,
+  body.print-theme-bluesilver #finalPrintPages tr:nth-child(even) td,
   body.print-theme-bluesilver #dailyPrintArea tr:nth-child(even) td{background:#e8eef5!important}
-  body.print-theme-bw #finalClassView th,
+  body.print-theme-bw #finalPrintPages th,
   body.print-theme-bw #dailyPrintArea th{background:#e5e5e5!important;color:#000!important}
-  body.print-theme-bw #finalClassView tr:nth-child(even) td,
+  body.print-theme-bw #finalPrintPages tr:nth-child(even) td,
   body.print-theme-bw #dailyPrintArea tr:nth-child(even) td{background:#f5f5f5!important}
-  @page{size:A4 landscape;margin:10mm}
+
+  @page{size:A4 landscape;margin:6mm}
 }
+
 /* تصميم كشف درجات الطلاب */
 .report-header{
   text-align:center;
@@ -303,42 +323,6 @@ footer{text-align:center;color:var(--muted);padding:20px}
   text-align:center;
 }
 
-@media print{
-  body{
-    background:#fff!important;
-    color:#000!important;
-  }
-
-  #finalStudentSearch,
-  #addFinalStudent,
-  #printFinal,
-  #finalClassView button{
-    display:none!important;
-  }
-
-  .report-header{
-    background:#fff!important;
-    color:#000!important;
-    border:3px double #222;
-    print-color-adjust:exact;
-    -webkit-print-color-adjust:exact;
-  }
-
-  .report-header h2,
-  .report-header h3{
-    color:#000!important;
-  }
-
-  #finalClassView{
-    display:block!important;
-  }
-
-  #finalClassView table{
-    font-size:10px;
-  }
-}
-
-
 /* نافذة إضافة أسماء الطلاب دفعة واحدة */
 .bulk-modal{
   display:none;position:fixed;inset:0;z-index:9999;
@@ -363,7 +347,6 @@ footer{text-align:center;color:var(--muted);padding:20px}
 .bulk-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .bulk-modal-actions button{flex:1;min-width:110px}
 
-
 #dailyPrintArea{display:none}
 .daily-print-heading{
   text-align:center;padding:12px;margin-bottom:12px;
@@ -381,7 +364,6 @@ footer{text-align:center;color:var(--muted);padding:20px}
 .card p{color:#b7c4d5;margin:4px 0}
 .section{background:linear-gradient(145deg,#192d49,#102039);border:1px solid #675638;box-shadow:0 8px 25px #0003}
 @media print{.bottom-nav,header,footer,#appSplash{display:none!important}}
-
 
 /* واجهة الأيقونات: المدرسون ثم الصفوف */
 #home{padding-bottom:24px}
@@ -519,7 +501,6 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   }
 }
 
-
 /* الواجهة الإعلانية الرئيسية */
 .poster-hero{position:relative;display:flex;align-items:center;gap:12px;min-height:190px;margin:8px 0 14px;padding:17px 14px;overflow:hidden;border:2px solid #e5b72e;border-radius:23px;background:radial-gradient(circle at 80% 15%,#5b1720 0,#1b1015 35%,#090909 78%);box-shadow:0 12px 26px #0009,inset 0 0 22px #f6c64222}
 .poster-hero:before{content:"";position:absolute;inset:7px;border:1px solid #e9bd43;border-radius:17px;pointer-events:none}
@@ -546,7 +527,6 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 #weeklyScheduleTable td input{width:100%;min-width:85px;margin:0;padding:7px;font-size:13px}
 @media(max-width:420px){.poster-hero{gap:8px;padding:13px 9px;min-height:170px}.poster-photo{flex-basis:92px;width:92px;height:125px}.poster-name{font-size:27px}.poster-kicker{font-size:13px}.poster-line{font-size:11px}.poster-app{font-size:10px}}
 @media print{.poster-hero,.quick-tools{display:none!important}}
-
 </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -771,890 +751,4 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   <button type="button" data-nav="teachers" onclick="show('teachers')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5"/></svg><span>المدرسون</span></button>
   <button type="button" data-nav="settings" onclick="show('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.9z"/></svg><span>الإعدادات</span></button>
 </nav>
-<div id="textEntryModal" class="bulk-modal" role="dialog" aria-modal="true"><div class="bulk-modal-box"><h3 id="textEntryTitle">إدخال البيانات</h3><input id="textEntryValue" type="text"><div class="bulk-modal-actions"><button id="textEntryOk">موافق</button><button id="textEntryCancel" class="secondary">إلغاء</button></div></div></div>
-<footer>درجاتي © 2026</footer>
-
-<script>
-const $=id=>document.getElementById(id);
-
-let teachers=JSON.parse(localStorage.getItem("darajati_teachers")||"[]");
-  let currentTeacherId=null;
-let currentClassId=null;
-
-let dailySheets=JSON.parse(localStorage.getItem("darajati_daily_sheets")||"{}");
-let activeDailySheetId=null;
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function localDigits(v,mode){return mode==="latin"?String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)):String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]);}
-function askText(title,initial=""){return new Promise(resolve=>{const m=$("textEntryModal"),i=$("textEntryValue");$("textEntryTitle").textContent=title;i.value=initial;m.classList.add("show");i.focus();const done=v=>{m.classList.remove("show");$("textEntryOk").onclick=null;$("textEntryCancel").onclick=null;resolve(v);};$("textEntryOk").onclick=()=>done(i.value);$("textEntryCancel").onclick=()=>done(null);});}
-function saveDailySheets(){localStorage.setItem("darajati_daily_sheets",JSON.stringify(dailySheets));}
-function persistActiveDaily(){if(!activeDailySheetId)return;for(const tid in dailySheets){const sh=(dailySheets[tid]||[]).find(x=>String(x.id)===String(activeDailySheetId));if(sh){sh.data=daily;saveDailySheets();return;}}}
-function setupDailyManager(){const ts=$("dailyTeacherSelect"),ss=$("dailySheetSelect");if(!ts||!ss)return;ts.innerHTML='<option value="">اختر المدرس</option>'+teachers.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");ts.onchange=()=>{persistActiveDaily();activeDailySheetId=null;ss.innerHTML='<option value="">اختر الكشف</option>';(dailySheets[ts.value]||[]).forEach(sh=>{const o=document.createElement("option");o.value=sh.id;o.textContent=sh.name;ss.append(o);});};ss.onchange=()=>{persistActiveDaily();const sh=(dailySheets[ts.value]||[]).find(x=>String(x.id)===ss.value);if(!sh)return;activeDailySheetId=sh.id;daily=sh.data;localStorage.setItem("darajati_daily",JSON.stringify(daily));renderDaily();};$("createDailySheet").onclick=()=>{const tid=ts.value,name=$("newDailySheetName").value.trim();if(!tid)return alert("اختر المدرس أولاً.");if(!name)return alert("اكتب اسم الكشف الجديد.");persistActiveDaily();if(!dailySheets[tid])dailySheets[tid]=[];const sh={id:Date.now(),name,data:{name,columns:[],students:[]}};dailySheets[tid].push(sh);saveDailySheets();$("newDailySheetName").value="";ts.onchange();ss.value=String(sh.id);ss.onchange();};}
-
-let daily=JSON.parse(localStorage.getItem("darajati_daily")||
-'{"name":"","columns":[],"students":[]}');
-
-function saveDaily(){
-localStorage.setItem("darajati_daily",JSON.stringify(daily));
-persistActiveDaily();
-}
-
-function renderHomeTeachers(){
-  const grid=$("homeTeacherGrid"),empty=$("homeEmpty");
-  if(!grid)return;
-  grid.innerHTML="";
-  if(!teachers.length){empty.style.display="block";return;}
-  empty.style.display="none";
-  teachers.forEach(t=>{
-    const b=document.createElement("button");b.type="button";b.className="icon-tile";
-    if(t.logo){const im=document.createElement("img");im.src=t.logo;im.alt="";im.style.cssText="width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff;padding:3px";b.append(im);}
-    else {const ico=document.createElement("span");ico.className="tile-symbol";ico.textContent="👨‍🏫";b.append(ico);}
-    const label=document.createElement("span");label.className="tile-label";label.textContent=t.name;b.append(label);
-    b.onclick=()=>openTeacherClasses(t.id);grid.append(b);
-  });
-}
-function openTeacherClasses(id){
-  const t=teachers.find(x=>String(x.id)===String(id));if(!t)return;
-  if(!Array.isArray(t.classes))t.classes=[];
-  $("teacherDashboard").style.display="none";$("classDashboard").style.display="block";
-  $("selectedTeacherTitle").textContent="📚 صفوف المدرس: "+t.name;
-  const grid=$("homeClassGrid");grid.innerHTML="";
-  t.classes.forEach((c,i)=>{
-    const b=document.createElement("button");b.type="button";b.className="icon-tile";
-    const ico=document.createElement("span");ico.className="tile-symbol";ico.textContent="📘";
-    const label=document.createElement("span");label.className="tile-label";label.textContent=c.name;
-    b.append(ico,label);b.onclick=()=>{currentTeacherId=t.id;currentClassId=c.id;renderClassView();$("home").style.display="none";document.querySelectorAll(".section").forEach(x=>x.style.display="none");$("final").style.display="block";setActiveNav("final");};grid.append(b);
-  });
-  if(!t.classes.length){grid.innerHTML='<div class="settings-panel"><small>لا توجد صفوف لهذا المدرس. أضف صفاً جديداً.</small></div>';}
-}
-function backToTeachers(){$("classDashboard").style.display="none";$("teacherDashboard").style.display="block";}
-async function addClassFromHome(){
- const tName=$("selectedTeacherTitle").textContent.replace("📚 صفوف المدرس: ","");
- const t=teachers.find(x=>x.name===tName);if(!t)return;
- const name=await askText("اكتب اسم الصف:");if(!name||!name.trim())return;
- if(!Array.isArray(t.classes))t.classes=[];
- t.classes.push({id:Date.now(),name:name.trim(),students:[],records:[]});
- localStorage.setItem("darajati_teachers",JSON.stringify(teachers));openTeacherClasses(t.id);
-}
-function changeLanguage(v){
- document.documentElement.lang=v;document.documentElement.dir=v==="en"?"ltr":"rtl";
- document.documentElement.style.setProperty("--font-family",v==="en"?"Arial, sans-serif":"Tahoma, Arial, sans-serif");
- document.body.style.fontFamily=v==="en"?"Arial,sans-serif":"Tahoma,Arial,sans-serif";
- localStorage.setItem("darajati_language",v);
-}
-function applyFontColor(v){document.documentElement.style.setProperty("--text",v);document.documentElement.style.setProperty("--silver",v);localStorage.setItem("darajati_font_color",v);}
-function applyUiTheme(v){
- document.body.classList.remove("theme-emerald","theme-burgundy","theme-light");
- if(v!=="navy")document.body.classList.add("theme-"+v);
- localStorage.setItem("darajati_ui_theme",v);
-}
-
-function setActiveNav(id){
-document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));
-}
-function show(id){
-$("home").style.display="none";
-document.querySelectorAll(".section").forEach(s=>s.style.display="none");
-$(id).style.display="block";
-setActiveNav(id);
-if(id==="daily"){setupDailyManager();if(!activeDailySheetId)daily={name:"",columns:[],students:[]};renderDaily();}
-if(id==="teachers")renderTeachers();
-if(id==="final")renderFinal();
-if(id==="rosters")renderRosters();
-if(id==="schedule")renderWeeklySchedule();
-if(id==="settings"){const lm=$("languageMode");if(lm)lm.value=localStorage.getItem("darajati_language")||"ar";const fc=$("fontColor");if(fc)fc.value=localStorage.getItem("darajati_font_color")||"#f1f5fa";const tm=$("themeMode");if(tm)tm.value=localStorage.getItem("darajati_ui_theme")||"navy";}
-}
-function home(){
-$("home").style.display="block";
-$("teacherDashboard").style.display="block";$("classDashboard").style.display="none";renderHomeTeachers();
-document.querySelectorAll(".section").forEach(s=>s.style.display="none");
-setActiveNav("home");
-}
-function closeSplash(){const splash=$("appSplash");if(splash)splash.classList.add("hide");}
-
-
-function addTeacher(){
-let name=$("teacherName").value.trim();
-let subject=$("teacherSubject").value.trim();
-let school=$("teacherSchool").value.trim();
-let manager=$("teacherManager").value.trim();
-
-if(!name)return alert("اكتب اسم المدرس");
-
-teachers.push({
-id:Date.now(),
-name:name,
-subject:subject,
-school:school,
-manager:manager,
-records:[],
-classes:[]
-});
-
-localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-
-$("teacherName").value="";
-$("teacherSubject").value="";
-$("teacherSchool").value="";
-$("teacherManager").value="";
-
-renderTeachers();
-}
-function setTeacherLogo(teacherId,file){
-if(!file)return;
-if(!file.type||!file.type.startsWith("image/"))return alert("اختر ملف صورة صالحاً.");
-if(file.size>8*1024*1024)return alert("حجم الصورة كبير. اختر صورة أقل من 8 ميغابايت.");
-const reader=new FileReader();
-reader.onerror=()=>alert("تعذر قراءة الصورة. حاول مرة أخرى.");
-reader.onload=()=>{
-  const img=new Image();
-  img.onerror=()=>alert("تعذر فتح الصورة المختارة.");
-  img.onload=()=>{
-    const maxSide=600,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=canvas.getContext("2d");
-    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    const data=canvas.toDataURL("image/jpeg",0.78);
-    const teacher=teachers.find(t=>String(t.id)===String(teacherId));
-    if(!teacher)return;
-    teacher.logo=data;
-    try{localStorage.setItem("darajati_teachers",JSON.stringify(teachers));}
-    catch(e){teacher.logo="";return alert("مساحة التخزين غير كافية لحفظ الشعار. جرّب صورة أصغر.");}
-    renderTeachers();
-    if(currentTeacherId===teacherId&&currentClassId!==null)renderClassView();
-    alert("تم حفظ شعار المدرس، وسيظهر في كشوفه المطبوعة.");
-  };
-  img.src=reader.result;
-};
-reader.readAsDataURL(file);
-}
-
-function renderTeachers(){
-$("teacherList").innerHTML="";
-teachers.forEach(t=>{
-let div=document.createElement("div");
-div.className="item";
-let name=document.createElement("strong");
-name.textContent=t.name;
-if(t.logo){
-  let preview=document.createElement("img");
-  preview.className="teacher-logo-thumb";
-  preview.src=t.logo;
-  preview.alt="شعار المدرس "+t.name;
-  div.append(preview);
-}
-let logoControls=document.createElement("div");
-logoControls.className="teacher-logo-controls";
-let logoLabel=document.createElement("label");
-logoLabel.textContent=t.logo?"تغيير الشعار":"إضافة شعار مستقل";
-let logoInput=document.createElement("input");
-logoInput.type="file";logoInput.accept="image/*";logoInput.setAttribute("aria-label","اختيار شعار المدرس "+t.name);
-logoInput.onchange=()=>setTeacherLogo(t.id,logoInput.files&&logoInput.files[0]);
-logoControls.append(logoLabel,logoInput);
-if(t.logo){
-  let removeLogo=document.createElement("button");
-  removeLogo.type="button";removeLogo.className="secondary";removeLogo.textContent="حذف الشعار";
-  removeLogo.onclick=()=>{if(!confirm("حذف شعار هذا المدرس؟"))return;t.logo="";localStorage.setItem("darajati_teachers",JSON.stringify(teachers));renderTeachers();};
-  logoControls.append(removeLogo);
-}
-div.append(logoControls);
-let del=document.createElement("button");
-del.className="danger";
-del.textContent="حذف";
-del.onclick=()=>{
-if(!confirm("حذف المدرس وسجلاته؟"))return;
-teachers=teachers.filter(x=>x.id!==t.id);
-localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-renderTeachers();
-};
-div.append(name,del);
-$("teacherList").append(div);
-});
-}
-
-function renderFinal(){
-$("finalTeachers").innerHTML="";
-
-teachers.forEach(t=>{
-if(!Array.isArray(t.classes))t.classes=[];
-
-let d=document.createElement("div");
-d.className="item";
-
-let name=document.createElement("strong");
-name.textContent=t.name;
-d.appendChild(name);
-
-let add=document.createElement("button");
-add.textContent="+ إضافة صف";
-add.onclick=async()=>{
-let className=await askText("اكتب اسم الصف:");
-if(!className||!className.trim())return;
-
-t.classes.push({
-id:Date.now(),
-name:className.trim(),
-students:[],
-records:[]
-});
-
-localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-renderFinal();
-};
-d.appendChild(add);
-
-t.classes.forEach(c=>{
-let b=document.createElement("button");
-b.className="secondary";
-b.textContent="📚 "+c.name;
-b.onclick=()=>{
-currentTeacherId=t.id;
-currentClassId=c.id;
-renderClassView();
-};
-d.appendChild(b);
-});
-
-$("finalTeachers").append(d);
-});
-
-if(!teachers.length){
-$("finalTeachers").textContent="لا يوجد مدرسون";
-}
-}
-
-
-function renderClassView(){
-let teacher=teachers.find(t=>t.id===currentTeacherId);
-if(!teacher)return;
-
-let cls=teacher.classes.find(c=>c.id===currentClassId);
-if(!cls)return;
-
-if(!Array.isArray(cls.students))cls.students=[];
-
-let fields=[
-["month1","ش1"],
-["month2","ش2"],
-["term1","معدل ف1"],
-["midyear","نصف السنة"],
-["month3","ش1"],
-["month4","ش2"],
-["term2","معدل ف2"],
-["coursework","السعي"],
-["exam","درجة الامتحان"],
-["final","الدرجة النهائية"]
-];
-
-function average(a,b){
-if(a===""||b==="")return "";
-return Math.round((Number(a)+Number(b))/2);
-}
-
-function calculate(s){
-s.term1=average(s.month1,s.month2);
-s.term2=average(s.month3,s.month4);
-
-s.coursework=
-(s.term1!==""&&s.midyear!==""&&s.term2!=="")
-?Math.round((Number(s.term1)+Number(s.midyear)+Number(s.term2))/3)
-:"";
-
-s.final=
-(s.coursework!==""&&s.exam!=="")
-?Math.round((Number(s.coursework)+Number(s.exam))/2)
-:"";
-}
-
-function saveFinal(){
-localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-}
-
-let html=`
-<div class="report-header">
-<div class="print-official-head"><div class="print-official-box"><strong>مديرية تربية ذي قار</strong><span>قسم تربية البطحاء</span></div><div class="print-official-box left"><strong>${escapeHtml(teacher.name)}</strong><span>المادة: ${escapeHtml(teacher.subject||"غير محدد")}</span><span>الصف: ${escapeHtml(cls.name)}</span><span>المدرسة: ${escapeHtml(teacher.school||"غير محدد")}</span></div></div>
-${teacher.logo?`<img class="report-logo" src="${teacher.logo}" alt="شعار المدرس">`:""}<h2>كشف درجات الطلاب</h2>
-</div>
-<input type="text" id="finalStudentSearch" placeholder="🔍 ابحث عن اسم الطالب">
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button id="addFinalStudent">+ إضافة طالب</button>
-<button id="bulkAddFinalStudents" class="secondary">📋 إضافة أسماء دفعة واحدة</button>
-<label for="printThemeFinal">ألوان الطباعة</label>
-<select id="printThemeFinal" onchange="applyPrintTheme(this.value)"><option value="bw">أبيض وأسود</option><option value="redgreen">أحمر وأخضر</option><option value="bluesilver">أزرق وفضي</option></select>
-<button id="printFinal" style="background:#1769aa;color:white">🖨️ طباعة / PDF</button>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>اسم الطالب</th>
-${fields.map(f=>`<th>${f[1]}</th>`).join("")}
-<th>النتيجة</th>
-<th>إجراء</th>
-</tr>
-</thead>
-<tbody>
-${cls.students.map((s,i)=>{
-calculate(s);
-return `
-<tr>
-<td style="white-space:nowrap;font-weight:700">${escapeHtml(s.name||"")}</td>
-${fields.map(f=>`
-<td>
-<input type="number" min="0" max="100" style="width:100%;min-width:0;box-sizing:border-box;font-size:17px;padding:4px 1px"
-data-student="${i}"
-data-field="${f[0]}"
-value="${s[f[0]]??""}" class="${s[f[0]]!==""&&Number(s[f[0]])<50?"fail-grade":""}"
-${["term1","term2","coursework","final"].includes(f[0])?"readonly":""}
->
-</td>`).join("")}
-<td class="${s.final!==""&&Number(s.final)<50?"fail-grade":""}">${s.final===""?"-":Number(s.final)>=50?"ناجح":"راسب"}</td>
-<td>
-<button data-edit="${i}">تعديل</button>
-<button class="danger" data-delete="${i}">حذف</button>
-</td>
-</tr>`;
-}).join("")}
-</tbody>
-</table>
-<div style="display:flex;justify-content:flex-end;margin-top:30px"><strong>مدير المدرسة: ${escapeHtml(teacher.manager||"........................")}</strong></div>
-</div>
-`;
-
-$("finalClassView").innerHTML=html;
-let total=cls.students.length;
-let passed=cls.students.filter(s=>s.final!==""&&Number(s.final)>=50).length;
-let failed=cls.students.filter(s=>s.final!==""&&Number(s.final)<50).length;
-let completed=passed+failed;
-let percentage=total?Math.round((passed/total)*100):0;
-
-$("finalClassView").innerHTML+=`
-<div id="classStats" style="margin-top:12px;padding:10px 4px">
-<div class="stats-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
-<div class="stats-box" style="background:#243852;padding:10px 3px;border-radius:8px;text-align:center;color:#fff"><small>عدد الطلاب الكلي</small><h2>${total}</h2></div>
-<div class="stats-box" style="background:#174b36;padding:10px 3px;border-radius:8px;text-align:center;color:#fff"><small>الناجحون</small><h2>${passed}</h2></div>
-<div class="stats-box" style="background:#63313a;padding:10px 3px;border-radius:8px;text-align:center;color:#fff"><small>الراسبون</small><h2>${failed}</h2></div>
-<div class="stats-box" style="background:#315b89;padding:10px 3px;border-radius:8px;text-align:center;color:#fff"><small>النسبة المئوية</small><h2>${percentage}%</h2></div>
-</div>
-<p style="text-align:center;margin:8px 0 0;font-size:13px">نسبة النجاح محسوبة من العدد الكلي للطلاب.</p>
-</div>
-<div style="margin-top:8px;text-align:center"><button id="printClassStats" style="background:#23834d">📊 طباعة الإحصائيات / PDF</button></div>
-`;
-$("finalStudentSearch").oninput=()=>{
-let query=$("finalStudentSearch").value.trim().toLowerCase();
-
-$("finalClassView").querySelectorAll("tbody tr").forEach((row,i)=>{
-let name=cls.students[i]?.name||"";
-row.style.display=name.toLowerCase().includes(query)?"":"none";
-});
-};
-  $("printFinal").onclick=()=>{
-  applyPrintTheme($("printThemeFinal")?.value||"bw");
-  const host=$("finalClassView"), original=host.querySelector("table"), stats=$("classStats");
-  if(!original)return;
-  const old=$("finalPrintPages");if(old)old.remove();
-  const rows=Array.from(original.querySelectorAll("tbody tr"));
-  const head=original.querySelector("thead").cloneNode(true);
-  const pages=document.createElement("div");pages.id="finalPrintPages";
-  const heading=host.querySelector(".report-header");
-  for(let offset=0;offset<rows.length;offset+=35){
-    const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
-    if(offset===0&&heading)page.appendChild(heading.cloneNode(true));
-    else {const label=document.createElement("h3");label.textContent="تكملة كشف درجات الطلاب";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
-    const table=original.cloneNode(false);table.appendChild(head.cloneNode(true));
-    const body=document.createElement("tbody");
-    rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input[data-field]");copy.querySelectorAll("input[data-field]").forEach((inp,j)=>{const live=originalInputs[j];if(live)inp.value=live.value;const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";inp.replaceWith(span);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
-    table.appendChild(body);page.appendChild(table);pages.appendChild(page);
-  }
-  if(stats){const statCopy=stats.cloneNode(true);statCopy.querySelectorAll("button").forEach(b=>b.remove());const target=rows.length>35?pages.children[1]:pages.children[0];if(target)target.appendChild(statCopy);}
-  host.prepend(pages);
-  document.body.classList.remove("print-daily","print-stats");document.body.classList.add("print-final");window.print();
-};
-$("printClassStats").onclick=()=>{
-  applyPrintTheme($("printThemeFinal")?.value||"bw");
-  document.body.classList.remove("print-daily","print-final");
-  document.body.classList.add("print-stats");
-  window.print();
-};
-window.addEventListener("afterprint",()=>{
-  document.body.classList.remove("print-daily","print-final","print-stats","print-theme-bw","print-theme-redgreen","print-theme-bluesilver");
-  if(currentTeacherId!==null&&currentClassId!==null&&document.getElementById("finalClassView").style.display!=="none")renderClassView();
-});
-  $("addFinalStudent").onclick=async()=>{
-let name=await askText("اكتب اسم الطالب:");
-if(!name||!name.trim())return;
-
-cls.students.push({
-name:name.trim(),
-month1:"",month2:"",term1:"",
-midyear:"",
-month3:"",month4:"",term2:"",
-coursework:"",exam:"",final:""
-});
-
-saveFinal();
-renderClassView();
-};
-  
-$("bulkAddFinalStudents").onclick=()=>{
-  $("bulkStudentsInput").value="";
-  $("bulkStudentsModal").classList.add("show");
-  $("bulkStudentsInput").focus();
-};
-
-$("cancelBulkStudents").onclick=()=>{
-  $("bulkStudentsModal").classList.remove("show");
-};
-
-$("confirmBulkStudents").onclick=()=>{
-  let text=$("bulkStudentsInput").value;
-  let names=text.split(/\r?\n/)
-    .map(name=>name.trim())
-    .filter(name=>name!=="");
-
-  if(!names.length){
-    alert("اكتب اسم طالب واحد على الأقل، كل اسم في سطر مستقل");
-    $("bulkStudentsInput").focus();
-    return;
-  }
-
-  names.forEach(name=>{
-    cls.students.push({
-      name:name,
-      month1:"",month2:"",term1:"",
-      midyear:"",
-      month3:"",month4:"",term2:"",
-      coursework:"",exam:"",final:""
-    });
-  });
-
-  saveFinal();
-  $("bulkStudentsModal").classList.remove("show");
-  renderClassView();
-  alert("تمت إضافة "+names.length+" طالب بنجاح");
-};
-
-$("bulkStudentsModal").onclick=(event)=>{
-  if(event.target===$("bulkStudentsModal")){
-    $("bulkStudentsModal").classList.remove("show");
-  }
-};
-
-
-$("finalClassView").querySelectorAll("[data-field]").forEach(input=>{
-input.onchange=()=>{
-let s=cls.students[Number(input.dataset.student)];
-let field=input.dataset.field;
-let value=input.value;
-
-if(value!==""&&(!Number.isFinite(Number(value))||Number(value)<0||Number(value)>100)){
-alert("الدرجة يجب أن تكون بين 0 و100");
-input.value=s[field]||"";
-return;
-}
-
-s[field]=value;
-calculate(s);
-saveFinal();
-renderClassView();
-};
-});
-
-$("finalClassView").querySelectorAll("[data-edit]").forEach(btn=>{
-btn.onclick=async()=>{
-let i=Number(btn.dataset.edit);
-let name=await askText("تعديل اسم الطالب:",cls.students[i].name);
-if(!name||!name.trim())return;
-cls.students[i].name=name.trim();
-saveFinal();
-renderClassView();
-};
-});
-
-$("finalClassView").querySelectorAll("[data-delete]").forEach(btn=>{
-btn.onclick=()=>{
-let i=Number(btn.dataset.delete);
-if(!confirm("هل تريد حذف هذا الطالب؟"))return;
-cls.students.splice(i,1);
-saveFinal();
-renderClassView();
-};
-});
-}
-  async function addColumn(){
-let name=await askText("اكتب اسم العمود:");
-if(name===null || !name.trim()) return;
-
-let maxText=await askText("اكتب الدرجة العظمى للعمود:");
-if(maxText===null || maxText.trim()==="") return;
-
-let max=Number(maxText);
-if(!Number.isFinite(max)||max<=0){
-alert("يرجى إدخال درجة عظمى صحيحة");
-return;
-}
-
-daily.columns.push({name:name.trim(),max:max});
-daily.students.forEach(s=>s.values.push(""));
-saveDaily();
-renderDaily();
-}
-
-async function editColumn(i){
-let c=daily.columns[i];
-let name=await askText("تعديل اسم العمود:",c.name);
-if(name===null)return;
-let max=await askText("تعديل الدرجة العظمى:",c.max);
-if(max===null)return;
-max=Number(max);
-if(!name.trim()||!Number.isFinite(max)||max<=0)
-return alert("بيانات غير صحيحة");
-c.name=name.trim();c.max=max;
-saveDaily();renderDaily();
-}
-
-function deleteColumn(i){
-if(!confirm("هل تريد حذف هذا العمود ودرجاته؟"))return;
-daily.columns.splice(i,1);
-daily.students.forEach(s=>s.values.splice(i,1));
-saveDaily();renderDaily();
-}
-
-function addStudent(){
-let name=$("studentName").value.trim();
-if(!name)return alert("اكتب اسم الطالب");
-daily.students.push({
-name,
-values:daily.columns.map(()=> "")
-});
-$("studentName").value="";
-saveDaily();renderDaily();
-}
-
-function deleteStudent(i){
-if(!confirm("حذف هذا الطالب ودرجاته؟"))return;
-daily.students.splice(i,1);
-saveDaily();renderDaily();
-}
-
-function numberWords(n){
-n=Math.round(n);
-if(n===0)return "صفر";
-const ones=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
-const teens=["عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
-const tens=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
-const hundreds=["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة","تسعمائة"];
-function under100(x){
-if(x<10)return ones[x];
-if(x<20)return teens[x-10];
-let u=x%10,t=Math.floor(x/10);
-return u?ones[u]+" و"+tens[t]:tens[t];
-}
-function part(x){
-let h=Math.floor(x/100),r=x%100;
-return [hundreds[h],under100(r)].filter(Boolean).reverse().join(" و");
-}
-if(n<0)return "سالب "+numberWords(-n);
-if(n<100)return under100(n);
-if(n<1000)return part(n);
-if(n<10000){
-let th=Math.floor(n/1000),r=n%1000;
-let first=th===1?"ألف":th===2?"ألفان":ones[th]+" آلاف";
-return r?first+" و"+part(r):first;
-}
-return String(n);
-}
-
-function calculate(s){
-return s.values.reduce((sum,v)=>sum+(v===""?0:Number(v)),0);
-}
-
-function renderDaily(){
-$("dailyName").value=daily.name||"";
-$("dailyName").oninput=()=>{
-daily.name=$("dailyName").value;saveDaily();
-};
-
-$("dailyColumns").innerHTML="";
-daily.columns.forEach((c,i)=>{
-let d=document.createElement("div");
-d.className="item";
-let txt=document.createElement("span");
-txt.textContent=c.name+" — الدرجة العظمى: "+c.max;
-let edit=document.createElement("button");
-edit.textContent="تعديل";
-edit.className="secondary";
-edit.onclick=()=>editColumn(i);
-let del=document.createElement("button");
-del.textContent="حذف";
-del.className="danger";
-del.onclick=()=>deleteColumn(i);
-d.append(txt,edit,del);
-$("dailyColumns").append(d);
-});
-
-let head=$("dailyTable").querySelector("thead");
-let body=$("dailyTable").querySelector("tbody");
-head.innerHTML="";body.innerHTML="";
-let tr=document.createElement("tr");
-["اسم الطالب",...daily.columns.map(c=>c.name),"المجموع","المجموع كتابة","إجراء"].forEach(x=>{
-let th=document.createElement("th");th.textContent=x;tr.append(th);
-});
-head.append(tr);
-
-let searchValue=$("dailySearch").value.trim().toLowerCase();
-
-daily.students.forEach((s,i)=>{
-if(!s.name.toLowerCase().includes(searchValue)) return;
-let row=document.createElement("tr");
-let name=document.createElement("td");name.textContent=s.name;row.append(name);
-
-daily.columns.forEach((c,j)=>{
-let td=document.createElement("td");
-let inp=document.createElement("input");
-inp.type="number";inp.min="0";inp.max=c.max;
-inp.value=s.values[j]??"";
-inp.placeholder="0";
-inp.onchange=()=>{
-let v=inp.value;
-if(v!==""&&(Number(v)<0||Number(v)>c.max)){
-alert("الدرجة يجب أن تكون بين صفر و"+c.max);
-inp.value="";v="";
-}
-s.values[j]=v;
-saveDaily();renderDaily();
-};
-td.append(inp);row.append(td);
-});
-
-let total=calculate(s);
-let tdTotal=document.createElement("td");
-tdTotal.className="total";tdTotal.textContent=total;row.append(tdTotal);
-
-let words=document.createElement("td");
-words.textContent=numberWords(total);
-row.append(words);
-
-let action=document.createElement("td");
-let del=document.createElement("button");
-del.className="danger";del.textContent="حذف الطالب";
-del.onclick=()=>deleteStudent(i);
-action.append(del);row.append(action);
-
-body.append(row);
-});
-
-$("studentCount").textContent=daily.students.length;
-$("maxTotal").textContent=daily.columns.reduce((a,c)=>a+c.max,0);
-
-$("dailyResults").innerHTML="";
-
-  $("printDaily").onclick=()=>{
-    $("dailySearch").value="";renderDaily();
-    const area=$("dailyPrintArea"), source=$("dailyTable");
-    area.innerHTML="";
-    const maxTotal=daily.columns.reduce((a,c)=>a+Number(c.max||0),0);
-    const passed=daily.students.filter(st=>calculate(st)>=maxTotal/2).length;
-    const failed=daily.students.length-passed;
-    const pct=daily.students.length?Math.round(passed/daily.students.length*100):0;
-    const heading=document.createElement("div");heading.className="daily-print-heading";
-    heading.innerHTML=`<div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong>كشف النظام اليومي</div></div><h2>كشف درجات النظام اليومي</h2><h3>${daily.name||"كشف درجات"}</h3><p>مجموع الدرجات العظمى: ${maxTotal}</p>`;
-    const rows=Array.from(source.querySelectorAll("tbody tr"));
-    const head=source.querySelector("thead").cloneNode(true);
-    for(let offset=0;offset<rows.length;offset+=35){
-      const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
-      if(offset===0)page.appendChild(heading.cloneNode(true));
-      else {const label=document.createElement("h3");label.textContent="تكملة كشف النظام اليومي";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
-      const table=source.cloneNode(false);table.appendChild(head.cloneNode(true));const body=document.createElement("tbody");
-      rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input");copy.querySelectorAll("input").forEach((input,j)=>{if(originalInputs[j])input.value=originalInputs[j].value;const value=document.createElement("span");value.textContent=localDigits(input.value||"—",$("digitModeDaily")?.value||"arab");input.replaceWith(value);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
-      table.appendChild(body);page.appendChild(table);area.appendChild(page);
-    }
-    if(rows.length){const stats=document.createElement("div");stats.className="daily-page-stats";stats.innerHTML=`<strong>الإحصائية العامة</strong><p>العدد الكلي: ${daily.students.length}　 |　 الناجحون: ${passed}　 |　 الراسبون: ${failed}　 |　 نسبة النجاح: ${pct}%</p>`;const target=rows.length>35?area.children[1]:area.children[0];if(target)target.appendChild(stats);}
-    applyPrintTheme($("printThemeDaily")?.value||"bw");
-    document.body.classList.remove("print-final");document.body.classList.add("print-daily");window.print();
-  };
-}
-$("dailySearch").oninput=()=>{
-renderDaily();
-};
-function normalizeStudentName(value){
-return String(value||"").trim().toLowerCase()
-.replace(/[\u064B-\u065F\u0670]/g,"").replace(/ـ/g,"")
-.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
-.replace(/\s+/g," ");
-}
-function openDailyTransfer(){
-if(!daily.columns.length)return alert("أضف أعمدة ودرجات في النظام اليومي أولاً.");
-if(!daily.students.length)return alert("لا يوجد طلاب في الكشف اليومي.");
-const teacherSelect=$("transferTeacher");
-teacherSelect.innerHTML='<option value="">اختر المدرس</option>';
-teachers.forEach(t=>{
-const option=document.createElement("option");option.value=String(t.id);option.textContent=t.name;teacherSelect.append(option);
-});
-$("transferClass").innerHTML='<option value="">اختر الصف</option>';
-$("transferSummary").textContent="مجموع الدرجات العظمى: "+daily.columns.reduce((sum,c)=>sum+Number(c.max||0),0)+" درجة. ستُحوّل النتيجة إلى 100.";
-$("dailyTransferModal").classList.add("show");
-}
-function updateTransferClasses(){
-const teacher=teachers.find(t=>String(t.id)===$("transferTeacher").value);
-const select=$("transferClass");select.innerHTML='<option value="">اختر الصف</option>';
-if(teacher&&Array.isArray(teacher.classes))teacher.classes.forEach(c=>{
-const option=document.createElement("option");option.value=String(c.id);option.textContent=c.name;select.append(option);
-});
-}
-function closeDailyTransfer(){$("dailyTransferModal").classList.remove("show");}
-function sendDailyGrades(){
-const teacher=teachers.find(t=>String(t.id)===$("transferTeacher").value);
-if(!teacher)return alert("اختر المدرس أولاً.");
-const cls=(teacher.classes||[]).find(c=>String(c.id)===$("transferClass").value);
-if(!cls)return alert("اختر الصف أولاً.");
-const field=$("transferField").value;
-const fieldNames={month1:"الشهر الأول (فصل أول)",month2:"الشهر الثاني (فصل أول)",midyear:"نصف السنة",month3:"الشهر الأول (فصل ثاني)",month4:"الشهر الثاني (فصل ثاني)",exam:"درجة الامتحان"};
-const maxTotal=daily.columns.reduce((sum,c)=>sum+Number(c.max||0),0);
-if(!maxTotal||daily.columns.some(c=>!Number.isFinite(Number(c.max))||Number(c.max)<=0))return alert("تأكد من صحة الدرجات العظمى في أعمدة النظام اليومي.");
-if(!Array.isArray(cls.students))cls.students=[];
-const finalCounts=new Map();
-cls.students.forEach(st=>{const key=normalizeStudentName(st.name);if(key)finalCounts.set(key,(finalCounts.get(key)||0)+1);});
-const dailyCounts=new Map();
-daily.students.forEach(st=>{const key=normalizeStudentName(st.name);if(key)dailyCounts.set(key,(dailyCounts.get(key)||0)+1);});
-const matches=[];let incomplete=0,unmatched=0,ambiguous=0;
-daily.students.forEach(st=>{
-const key=normalizeStudentName(st.name);
-if(!key||!finalCounts.has(key)){unmatched++;return;}
-if(finalCounts.get(key)!==1||(dailyCounts.get(key)||0)!==1){ambiguous++;return;}
-if(!Array.isArray(st.values)||st.values.length<daily.columns.length||daily.columns.some((c,i)=>st.values[i]===""||st.values[i]===null||!Number.isFinite(Number(st.values[i])))){incomplete++;return;}
-const raw=calculate(st);const grade=Math.max(0,Math.min(100,Math.round((raw/maxTotal)*100)));
-const target=cls.students.find(x=>normalizeStudentName(x.name)===key);
-matches.push({student:target,grade,name:st.name});
-});
-if(!matches.length)return alert("لم يتم العثور على طلاب يمكن نقل درجاتهم. تحقق من تطابق الأسماء واكتمال الدرجات.");
-const overwritten=matches.filter(x=>x.student[field]!==undefined&&x.student[field]!=="").length;
-const msg="سيتم نقل "+matches.length+" درجة إلى "+fieldNames[field]+" للمدرس "+teacher.name+" — الصف "+cls.name+".\n"+
-"الدرجة تُحوّل من مجموع الكشف ("+maxTotal+") إلى 100.\n"+
-"درجات ستُستبدل: "+overwritten+".\n"+
-"طلاب غير موجودين: "+unmatched+"، أسماء مكررة/ملتبسة: "+ambiguous+"، درجات غير مكتملة: "+incomplete+".\nهل تريد المتابعة؟";
-if(!confirm(msg))return;
-matches.forEach(x=>{x.student[field]=String(x.grade);});
-localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-closeDailyTransfer();
-alert("اكتمل النقل بنجاح.\nتم تحديث: "+matches.length+" طالب.\nتم تجاوز غير الموجودين: "+unmatched+"، الملتبسين: "+ambiguous+"، غير مكتملة الدرجات: "+incomplete+".");
-}
-$("sendDailyGrades").onclick=openDailyTransfer;
-$("transferTeacher").onchange=updateTransferClasses;
-$("confirmDailyTransfer").onclick=sendDailyGrades;
-$("cancelDailyTransfer").onclick=closeDailyTransfer;
-$("dailyTransferModal").addEventListener("click",e=>{if(e.target===$("dailyTransferModal"))closeDailyTransfer();});
-
-function applyPrintTheme(theme){
-const allowed=["bw","redgreen","bluesilver"];
-if(!allowed.includes(theme))theme="bw";
-document.body.classList.remove("print-theme-bw","print-theme-redgreen","print-theme-bluesilver");
-document.body.classList.add("print-theme-"+theme);
-}
-
-// أسماء الطلاب المستقلة
-let rosters=JSON.parse(localStorage.getItem("darajati_rosters")||"[]");
-let selectedRosterId=localStorage.getItem("darajati_active_roster")||"";
-function saveRosters(){localStorage.setItem("darajati_rosters",JSON.stringify(rosters));}
-function currentRoster(){return rosters.find(x=>String(x.id)===String(selectedRosterId));}
-function renderRosters(){
- const sel=$("rosterClassSelect");if(!sel)return;
- sel.innerHTML='<option value="">اختر الصف</option>'+rosters.map(r=>`<option value="${r.id}">${escapeHtml(r.name)}</option>`).join("");
- if(rosters.some(r=>String(r.id)===String(selectedRosterId)))sel.value=selectedRosterId;
- sel.onchange=()=>{selectedRosterId=sel.value;localStorage.setItem("darajati_active_roster",selectedRosterId);renderRosterNames();};
- renderRosterNames();
-}
-async function addRosterClass(){const n=await askText("اكتب اسم الصف الجديد:");if(!n||!n.trim())return;const r={id:Date.now(),name:n.trim(),students:[]};rosters.push(r);selectedRosterId=String(r.id);saveRosters();localStorage.setItem("darajati_active_roster",selectedRosterId);renderRosters();}
-async function renameRosterClass(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const n=await askText("تعديل اسم الصف:",r.name);if(!n||!n.trim())return;r.name=n.trim();saveRosters();renderRosters();}
-function deleteRosterClass(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");if(!confirm("حذف الصف وأسماء طلابه؟"))return;rosters=rosters.filter(x=>String(x.id)!==String(r.id));selectedRosterId="";saveRosters();localStorage.removeItem("darajati_active_roster");renderRosters();}
-function renderRosterNames(){const box=$("rosterStudentsList"),r=currentRoster();if(!box)return;if(!r){box.innerHTML="<small>اختر صفاً أو أضف صفاً جديداً لعرض الأسماء.</small>";return;}if(!Array.isArray(r.students))r.students=[];box.innerHTML=r.students.map((n,i)=>`<label class="roster-row"><input type="checkbox" class="roster-check" value="${i}" style="width:auto;min-height:0;margin:0"><span>${escapeHtml(n)}</span><button class="danger" type="button" onclick="deleteRosterStudent(${i})">حذف</button></label>`).join("")||"<small>لا توجد أسماء في هذا الصف بعد.</small>";}
-function addRosterSingle(){const r=currentRoster(),i=$("rosterSingleName");if(!r)return alert("اختر الصف أولاً.");const n=i.value.trim();if(!n)return alert("اكتب اسم الطالب.");r.students.push(n);i.value="";saveRosters();renderRosterNames();}
-function addRosterBulk(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const names=$("rosterBulkNames").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!names.length)return alert("أدخل الأسماء، كل اسم في سطر.");r.students.push(...names);$("rosterBulkNames").value="";saveRosters();renderRosterNames();alert("تمت إضافة "+names.length+" اسماً.");}
-function deleteRosterStudent(i){const r=currentRoster();if(!r)return;if(!confirm("حذف هذا الاسم؟"))return;r.students.splice(i,1);saveRosters();renderRosterNames();}
-function selectAllRoster(v){document.querySelectorAll(".roster-check").forEach(c=>c.checked=v);}
-async function copyTextSafe(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);}else{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}alert("تم نسخ الأسماء. يمكنك لصقها في المكان المطلوب.");}catch(e){alert("تعذر النسخ تلقائياً. حاول مرة أخرى.");}}
-function copyRosterNames(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");const ids=[...document.querySelectorAll(".roster-check:checked")].map(x=>Number(x.value));if(!ids.length)return alert("حدد اسماً واحداً على الأقل.");copyTextSafe(ids.map(i=>r.students[i]).join("\n"));}
-function copyRosterAll(){const r=currentRoster();if(!r)return alert("اختر الصف أولاً.");if(!r.students.length)return alert("لا توجد أسماء لنسخها.");copyTextSafe(r.students.join("\n"));}
-
-// جدول الحصص الأسبوعي
-const scheduleDays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
-let weeklySchedule=JSON.parse(localStorage.getItem("darajati_weekly_schedule")||"{}");
-function renderWeeklySchedule(){const body=$("weeklyScheduleTable")?.querySelector("tbody");if(!body)return;body.innerHTML=scheduleDays.map(day=>`<tr><th>${day}</th>${Array.from({length:6},(_,i)=>`<td><input type="text" aria-label="${day} الحصة ${i+1}" placeholder="المادة" value="${escapeHtml((weeklySchedule[day]||[])[i]||"")}" data-day="${day}" data-period="${i}"></td>`).join("")}</tr>`).join("");body.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{const d=inp.dataset.day,i=Number(inp.dataset.period);if(!weeklySchedule[d])weeklySchedule[d]=Array(6).fill("");weeklySchedule[d][i]=inp.value.trim();localStorage.setItem("darajati_weekly_schedule",JSON.stringify(weeklySchedule));});}
-function clearWeeklySchedule(){if(!confirm("مسح جميع مواد جدول الحصص؟"))return;weeklySchedule={};localStorage.setItem("darajati_weekly_schedule","{}");renderWeeklySchedule();}
-function printWeeklySchedule(){window.print();}
-function savePosterPhoto(file){if(!file)return;if(!file.type.startsWith("image/"))return alert("اختر صورة صالحة.");if(file.size>8*1024*1024)return alert("اختر صورة أقل من 8 ميغابايت.");const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),scale=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);const data=c.toDataURL("image/jpeg",.8);try{localStorage.setItem("darajati_poster_photo",data);showPosterPhoto(data);}catch(e){alert("مساحة التخزين غير كافية للصورة. اختر صورة أصغر.");}};im.onerror=()=>alert("تعذر فتح الصورة.");im.src=rd.result;};rd.readAsDataURL(file);}
-function showPosterPhoto(data){const im=$("posterPhoto"),ph=$("posterPhotoPlaceholder");if(!im||!ph)return;if(data){im.src=data;im.style.display="block";ph.style.display="none";}}
-
-function downloadBackup(){
-const payload={app:"درجاتي",version:2,createdAt:new Date().toISOString(),daily:daily,teachers:teachers,rosters:rosters,weeklySchedule:weeklySchedule,posterPhoto:localStorage.getItem("darajati_poster_photo")||null,appearance:localStorage.getItem("darajati_appearance")||null};
-const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
-const url=URL.createObjectURL(blob);const a=document.createElement("a");
-a.href=url;a.download="نسخة-احتياطية-درجاتي-"+new Date().toISOString().slice(0,10)+".json";
-document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-alert("تم تجهيز النسخة الاحتياطية للتنزيل.");
-}
-function restoreBackup(file){
-if(!file)return;
-if(file.size>10*1024*1024)return alert("حجم ملف النسخة الاحتياطية كبير وغير مقبول.");
-const reader=new FileReader();
-reader.onerror=()=>alert("تعذر قراءة الملف.");
-reader.onload=()=>{
-  let data;try{data=JSON.parse(reader.result);}catch(e){return alert("الملف ليس نسخة JSON صحيحة.");}
-  if(!data||data.app!=="درجاتي"||!data.daily||!Array.isArray(data.daily.columns)||!Array.isArray(data.daily.students)||!Array.isArray(data.teachers))return alert("هذا الملف لا يبدو نسخة احتياطية صحيحة من تطبيق درجاتي.");
-  if(!confirm("سيتم استبدال البيانات الحالية ببيانات النسخة الاحتياطية. يُفضّل تنزيل نسخة من بياناتك الحالية أولاً. هل تريد المتابعة؟"))return;
-  try{
-    daily=data.daily;teachers=data.teachers;
-    rosters=Array.isArray(data.rosters)?data.rosters:[];
-    weeklySchedule=data.weeklySchedule&&typeof data.weeklySchedule==="object"?data.weeklySchedule:{};
-    localStorage.setItem("darajati_rosters",JSON.stringify(rosters));
-    localStorage.setItem("darajati_weekly_schedule",JSON.stringify(weeklySchedule));
-    if(data.posterPhoto)localStorage.setItem("darajati_poster_photo",data.posterPhoto);else localStorage.removeItem("darajati_poster_photo");
-    localStorage.setItem("darajati_daily",JSON.stringify(daily));
-    localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
-    if(data.appearance)localStorage.setItem("darajati_appearance",data.appearance);else localStorage.removeItem("darajati_appearance");
-    alert("تمت استعادة النسخة الاحتياطية. سيُعاد تحميل التطبيق الآن.");location.reload();
-  }catch(e){alert("تعذرت الاستعادة بسبب مساحة التخزين. لم تكتمل العملية.");}
-};
-reader.readAsText(file);
-}
-
-function saveAppearance(){
-let a={bg:$("bgColor").value,btn:$("buttonColor").value,title:$("titleColor").value,font:$("fontColor")?.value||"#f1f5fa",theme:$("themeMode")?.value||"navy"};
-applyAppearance(a);localStorage.setItem("darajati_appearance",JSON.stringify(a));
-alert("تم حفظ المظهر");
-}
-function applyAppearance(a){
-if(a.bg)document.documentElement.style.setProperty("--bg",a.bg);
-if(a.btn)document.documentElement.style.setProperty("--blue",a.btn);
-if(a.title)document.documentElement.style.setProperty("--silver",a.title);
-if(a.font)applyFontColor(a.font);
-if(a.theme)applyUiTheme(a.theme);
-if($("bgColor"))$("bgColor").value=a.bg||"#101827";
-if($("buttonColor"))$("buttonColor").value=a.btn||"#315b89";
-if($("titleColor"))$("titleColor").value=a.title||"#c4d0df";
-if($("fontColor"))$("fontColor").value=a.font||"#f1f5fa";
-if($("themeMode"))$("themeMode").value=a.theme||"navy";
-}
-let appearance=JSON.parse(localStorage.getItem("darajati_appearance")||"null");
-if(appearance)applyAppearance(appearance);
-changeLanguage(localStorage.getItem("darajati_language")||"ar");
-applyUiTheme(localStorage.getItem("darajati_ui_theme")||"navy");
-renderHomeTeachers();
-renderRosters();
-showPosterPhoto(localStorage.getItem("darajati_poster_photo"));
-
-setTimeout(closeSplash,3200);
-renderDaily();
-</script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service Worker:", error));
-  });
-}
-  </script>
-</body>
-</html>
+<div id="textEntryModal" class="bulk-modal" role="dialog" aria-modal="true"><div class="bulk-modal-box"><h3 id="textEntryTitle">إدخال البيانات</h3><input id="textEntryValue" type="text"><div class="bulk-modal-actions"><button id="textEntry
