@@ -547,6 +547,97 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 @media(max-width:420px){.poster-hero{gap:8px;padding:13px 9px;min-height:170px}.poster-photo{flex-basis:92px;width:92px;height:125px}.poster-name{font-size:27px}.poster-kicker{font-size:13px}.poster-line{font-size:11px}.poster-app{font-size:10px}}
 @media print{.poster-hero,.quick-tools{display:none!important}}
 
+
+/* تنسيق الطباعة النهائي: 34 طالباً كحد أقصى في كل صفحة */
+@media print{
+  @page{size:A4 landscape;margin:5mm}
+  body.print-final .print-page,
+  body.print-daily .print-page{
+    display:block!important;width:100%!important;max-width:none!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  body.print-final .print-page-break,
+  body.print-daily .print-page-break{
+    break-before:page!important;page-break-before:always!important;
+  }
+  body.print-final .print-official-head,
+  body.print-daily .print-official-head{
+    gap:3px!important;margin:0 0 2px!important;padding:1px 3px!important;
+    border-width:1px!important;border-radius:3px!important;
+  }
+  body.print-final .print-official-box,
+  body.print-daily .print-official-box{
+    padding:1px 3px!important;line-height:1.05!important;
+    border-width:1px!important;border-radius:3px!important;font-size:10px!important;
+  }
+  body.print-final .print-official-box strong,
+  body.print-daily .print-official-box strong{font-size:11px!important;margin:0!important}
+  body.print-final .print-official-box span,
+  body.print-daily .print-official-box span{font-size:10px!important;line-height:1.05!important}
+  body.print-final .report-header,
+  body.print-daily .daily-print-heading{
+    padding:1px 3px!important;margin:0 0 2px!important;line-height:1.05!important;
+    border-width:1px!important;border-radius:3px!important;
+  }
+  body.print-final .report-header h2,
+  body.print-daily .daily-print-heading h2{font-size:13px!important;margin:1px 0!important}
+  body.print-final .report-header h3,
+  body.print-daily .daily-print-heading h3{font-size:11px!important;margin:1px 0!important}
+  body.print-final .report-header p,
+  body.print-daily .daily-print-heading p{font-size:9px!important;margin:1px 0!important}
+  body.print-final .report-logo{max-width:25px!important;max-height:18px!important;margin:0 auto 1px!important;padding:0!important}
+  body.print-final .print-table,
+  body.print-daily .print-table{
+    display:table!important;width:100%!important;min-width:0!important;
+    table-layout:fixed!important;border-collapse:collapse!important;margin:0!important;
+  }
+  body.print-final .print-table th,
+  body.print-final .print-table td,
+  body.print-daily .print-table th,
+  body.print-daily .print-table td{
+    padding:2px 1px!important;line-height:1.05!important;
+    font-size:14px!important;font-weight:700!important;
+    overflow-wrap:anywhere!important;vertical-align:middle!important;
+    height:auto!important;min-height:0!important;
+  }
+  /* عمود التسلسل ثم الاسم ثم الدرجات بأعمدة أضيق */
+  body.print-final .print-table th:first-child,
+  body.print-final .print-table td:first-child,
+  body.print-daily .print-table th:first-child,
+  body.print-daily .print-table td:first-child{
+    width:4%!important;white-space:nowrap!important;font-size:13px!important;
+  }
+  body.print-final .print-table th:nth-child(2),
+  body.print-final .print-table td:nth-child(2),
+  body.print-daily .print-table th:nth-child(2),
+  body.print-daily .print-table td:nth-child(2){
+    width:19%!important;font-size:15px!important;font-weight:900!important;
+    white-space:normal!important;
+  }
+  body.print-final .print-table th:nth-child(n+3),
+  body.print-final .print-table td:nth-child(n+3){font-size:14px!important}
+  body.print-final .print-table input,
+  body.print-daily .print-table input{display:none!important}
+  body.print-final .print-continuation,
+  body.print-daily .print-continuation{
+    text-align:center!important;color:#000!important;font-size:11px!important;
+    margin:0 0 2px!important;padding:1px!important;
+  }
+  body.print-final #classStats{margin-top:2px!important;padding:2px!important}
+  body.print-final #classStats .stats-grid{gap:2px!important}
+  body.print-final #classStats .stats-box{padding:2px 1px!important}
+  body.print-final #classStats .stats-box small{font-size:10px!important}
+  body.print-final #classStats .stats-box h2{font-size:14px!important;margin:1px 0!important}
+  body.print-final #classStats p{font-size:9px!important;margin:1px 0!important}
+  body.print-daily .daily-page-stats{
+    margin-top:2px!important;padding:3px!important;border-width:1px!important;
+    font-size:11px!important;line-height:1.15!important;
+  }
+  body.print-daily .daily-page-stats p{margin:1px 0!important}
+  body.print-final #finalPrintPages,
+  body.print-daily #dailyPrintArea{width:100%!important}
+}
 </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -1074,7 +1165,7 @@ localStorage.setItem("darajati_teachers",JSON.stringify(teachers));
 
 let html=`
 <div class="report-header">
-<div class="print-official-head"><div class="print-official-box"><strong>مديرية تربية ذي قار</strong><span>قسم تربية البطحاء</span></div><div class="print-official-box left"><strong>${escapeHtml(teacher.name)}</strong><span>المادة: ${escapeHtml(teacher.subject||"غير محدد")}</span><span>الصف: ${escapeHtml(cls.name)}</span><span>المدرسة: ${escapeHtml(teacher.school||"غير محدد")}</span></div></div>
+<div class="print-official-head"><div class="print-official-box"><strong>مديرية تربية ذي قار</strong><span>قسم تربية البطحاء</span></div><div class="print-official-box left"><strong>${escapeHtml(teacher.name)}</strong><span>المادة: ${escapeHtml(teacher.subject||"غير محدد")}</span><span>الصف: ${escapeHtml(cls.name)}</span><span>المدرسة: ${escapeHtml(teacher.school||"غير محدد")}</span><span>مدير المدرسة: ${escapeHtml(teacher.manager||"غير محدد")}</span></div></div>
 ${teacher.logo?`<img class="report-logo" src="${teacher.logo}" alt="شعار المدرس">`:""}<h2>كشف درجات الطلاب</h2>
 </div>
 <input type="text" id="finalStudentSearch" placeholder="🔍 ابحث عن اسم الطالب">
@@ -1155,20 +1246,40 @@ row.style.display=name.toLowerCase().includes(query)?"":"none";
   const host=$("finalClassView"), original=host.querySelector("table"), stats=$("classStats");
   if(!original)return;
   const old=$("finalPrintPages");if(old)old.remove();
-  const rows=Array.from(original.querySelectorAll("tbody tr"));
+  const collator=new Intl.Collator("ar",{sensitivity:"base",numeric:false});
+  const rows=Array.from(original.querySelectorAll("tbody tr")).sort((a,b)=>
+    collator.compare(a.cells[0]?.textContent.trim()||"",b.cells[0]?.textContent.trim()||"")
+  );
   const head=original.querySelector("thead").cloneNode(true);
+  const serialHead=document.createElement("th");serialHead.textContent="ت";head.querySelector("tr").prepend(serialHead);
   const pages=document.createElement("div");pages.id="finalPrintPages";
   const heading=host.querySelector(".report-header");
-  for(let offset=0;offset<rows.length;offset+=35){
+  for(let offset=0;offset<rows.length;offset+=34){
     const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
     if(offset===0&&heading)page.appendChild(heading.cloneNode(true));
-    else {const label=document.createElement("h3");label.textContent="تكملة كشف درجات الطلاب";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
-    const table=original.cloneNode(false);table.appendChild(head.cloneNode(true));
+    else {const label=document.createElement("h3");label.textContent="تكملة كشف درجات الطلاب";label.className="print-continuation";page.appendChild(label);}
+    const table=original.cloneNode(false);table.classList.add("print-table");table.appendChild(head.cloneNode(true));
     const body=document.createElement("tbody");
-    rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input[data-field]");copy.querySelectorAll("input[data-field]").forEach((inp,j)=>{const live=originalInputs[j];if(live)inp.value=live.value;const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";inp.replaceWith(span);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
+    rows.slice(offset,offset+34).forEach((row,j)=>{
+      const copy=row.cloneNode(true);
+      const serial=document.createElement("td");serial.textContent=localDigits(offset+j+1,$("digitModeFinal")?.value||"arab");copy.prepend(serial);
+      const originalInputs=row.querySelectorAll("input[data-field]");
+      copy.querySelectorAll("input[data-field]").forEach((inp,k)=>{
+        const live=originalInputs[k];if(live)inp.value=live.value;
+        const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");
+        if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";
+        inp.replaceWith(span);
+      });
+      if(copy.lastElementChild)copy.lastElementChild.remove();
+      body.appendChild(copy);
+    });
     table.appendChild(body);page.appendChild(table);pages.appendChild(page);
   }
-  if(stats){const statCopy=stats.cloneNode(true);statCopy.querySelectorAll("button").forEach(b=>b.remove());const target=rows.length>35?pages.children[1]:pages.children[0];if(target)target.appendChild(statCopy);}
+  if(!rows.length&&heading){const page=document.createElement("div");page.className="print-page";page.appendChild(heading.cloneNode(true));pages.appendChild(page);}
+  if(stats&&pages.children.length){
+    const statCopy=stats.cloneNode(true);statCopy.querySelectorAll("button").forEach(b=>b.remove());
+    pages.lastElementChild.appendChild(statCopy);
+  }
   host.prepend(pages);
   document.body.classList.remove("print-daily","print-stats");document.body.classList.add("print-final");window.print();
 };
@@ -1460,18 +1571,40 @@ $("dailyResults").innerHTML="";
     const failed=daily.students.length-passed;
     const pct=daily.students.length?Math.round(passed/daily.students.length*100):0;
     const heading=document.createElement("div");heading.className="daily-print-heading";
-    heading.innerHTML=`<div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong>كشف النظام اليومي</div></div><h2>كشف درجات النظام اليومي</h2><h3>${daily.name||"كشف درجات"}</h3><p>مجموع الدرجات العظمى: ${maxTotal}</p>`;
-    const rows=Array.from(source.querySelectorAll("tbody tr"));
+    heading.innerHTML=`<div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong><span>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</span></div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong><span>كشف النظام اليومي</span></div></div><h2>كشف درجات النظام اليومي</h2><h3>${escapeHtml(daily.name||"كشف درجات")}</h3><p>مجموع الدرجات العظمى: ${maxTotal}</p>`;
+    const collator=new Intl.Collator("ar",{sensitivity:"base",numeric:false});
+    const rows=Array.from(source.querySelectorAll("tbody tr")).sort((a,b)=>
+      collator.compare(a.cells[0]?.textContent.trim()||"",b.cells[0]?.textContent.trim()||"")
+    );
     const head=source.querySelector("thead").cloneNode(true);
-    for(let offset=0;offset<rows.length;offset+=35){
+    const serialHead=document.createElement("th");serialHead.textContent="ت";head.querySelector("tr").prepend(serialHead);
+    for(let offset=0;offset<rows.length;offset+=34){
       const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
       if(offset===0)page.appendChild(heading.cloneNode(true));
-      else {const label=document.createElement("h3");label.textContent="تكملة كشف النظام اليومي";label.style.cssText="text-align:center;color:#000;margin:0 0 8px";page.appendChild(label);}
-      const table=source.cloneNode(false);table.appendChild(head.cloneNode(true));const body=document.createElement("tbody");
-      rows.slice(offset,offset+35).forEach(row=>{const copy=row.cloneNode(true);const originalInputs=row.querySelectorAll("input");copy.querySelectorAll("input").forEach((input,j)=>{if(originalInputs[j])input.value=originalInputs[j].value;const value=document.createElement("span");value.textContent=localDigits(input.value||"—",$("digitModeDaily")?.value||"arab");input.replaceWith(value);});if(copy.lastElementChild)copy.lastElementChild.remove();body.appendChild(copy);});
+      else {const label=document.createElement("h3");label.textContent="تكملة كشف النظام اليومي";label.className="print-continuation";page.appendChild(label);}
+      const table=source.cloneNode(false);table.classList.add("print-table");table.appendChild(head.cloneNode(true));
+      const body=document.createElement("tbody");
+      rows.slice(offset,offset+34).forEach((row,j)=>{
+        const copy=row.cloneNode(true);
+        const serial=document.createElement("td");serial.textContent=localDigits(offset+j+1,$("digitModeDaily")?.value||"arab");copy.prepend(serial);
+        const originalInputs=row.querySelectorAll("input");
+        copy.querySelectorAll("input").forEach((input,k)=>{
+          if(originalInputs[k])input.value=originalInputs[k].value;
+          const value=document.createElement("span");
+          value.textContent=localDigits(input.value||"—",$("digitModeDaily")?.value||"arab");
+          input.replaceWith(value);
+        });
+        if(copy.lastElementChild)copy.lastElementChild.remove();
+        body.appendChild(copy);
+      });
       table.appendChild(body);page.appendChild(table);area.appendChild(page);
     }
-    if(rows.length){const stats=document.createElement("div");stats.className="daily-page-stats";stats.innerHTML=`<strong>الإحصائية العامة</strong><p>العدد الكلي: ${daily.students.length}　 |　 الناجحون: ${passed}　 |　 الراسبون: ${failed}　 |　 نسبة النجاح: ${pct}%</p>`;const target=rows.length>35?area.children[1]:area.children[0];if(target)target.appendChild(stats);}
+    if(!rows.length){const page=document.createElement("div");page.className="print-page";page.appendChild(heading.cloneNode(true));area.appendChild(page);}
+    if(area.children.length){
+      const stats=document.createElement("div");stats.className="daily-page-stats";
+      stats.innerHTML=`<strong>الإحصائية العامة</strong><p>العدد الكلي: ${localDigits(daily.students.length,$("digitModeDaily")?.value||"arab")}　 |　 الناجحون: ${localDigits(passed,$("digitModeDaily")?.value||"arab")}　 |　 الراسبون: ${localDigits(failed,$("digitModeDaily")?.value||"arab")}　 |　 نسبة النجاح: ${localDigits(pct,$("digitModeDaily")?.value||"arab")}%</p>`;
+      area.lastElementChild.appendChild(stats);
+    }
     applyPrintTheme($("printThemeDaily")?.value||"bw");
     document.body.classList.remove("print-final");document.body.classList.add("print-daily");window.print();
   };
