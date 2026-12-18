@@ -612,7 +612,7 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   body.print-final .print-table td:nth-child(2),
   body.print-daily .print-table th:nth-child(2),
   body.print-daily .print-table td:nth-child(2){
-    width:19%!important;font-size:15px!important;font-weight:900!important;
+    width:19%!important;font-size:14px!important;font-weight:900!important;
     white-space:normal!important;
   }
   body.print-final .print-table th:nth-child(n+3),
@@ -628,52 +628,346 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   body.print-final #classStats .stats-grid{gap:2px!important}
   body.print-final #classStats .stats-box{padding:2px 1px!important}
   body.print-final #classStats .stats-box small{font-size:10px!important}
-  body.print-final #classStats .stats-box h2{font-size:14px!important;margin:1px 0!important}
+  body.print-final #classStats .stats-box h2{font-size:16px!important;margin:1px 0!important;color:#000!important;font-weight:900!important}
   body.print-final #classStats p{font-size:9px!important;margin:1px 0!important}
   body.print-daily .daily-page-stats{
     margin-top:2px!important;padding:3px!important;border-width:1px!important;
-    font-size:11px!important;line-height:1.15!important;
+    font-size:16px!important;line-height:1.2!important;color:#000!important;font-weight:800!important;
   }
-  body.print-daily .daily-page-stats p{margin:1px 0!important}
+  body.print-daily .daily-page-stats strong,
+  body.print-daily .daily-page-stats p{font-size:16px!important;color:#000!important;font-weight:800!important;margin:1px 0!important}
   body.print-final #finalPrintPages,
   body.print-daily #dailyPrintArea{width:100%!important}
 }
 
-/* ضبط نهائي لطباعة كشف الدرجات: 34 اسماً كحد أقصى في الصفحة */
-@media print {
-  @page { size: A4 landscape; margin: 4mm; }
-  body.print-final #finalPrintPages { position:absolute!important; top:0!important; right:0!important; width:100%!important; }
-  body.print-final .print-page { width:100%!important; margin:0!important; padding:0!important; break-inside:avoid!important; page-break-inside:avoid!important; }
-  body.print-final .print-page-break { break-before:page!important; page-break-before:always!important; }
-  body.print-final .print-official-head { gap:2px!important; margin:0 0 2px!important; padding:1px 2px!important; border-width:1px!important; border-radius:2px!important; }
-  body.print-final .print-official-box { padding:1px 2px!important; line-height:1.05!important; font-size:9px!important; border-width:1px!important; border-radius:2px!important; }
-  body.print-final .print-official-box strong { font-size:10px!important; margin:0!important; }
-  body.print-final .print-official-box span { font-size:9px!important; line-height:1.05!important; }
-  body.print-final .report-header { margin:0 0 2px!important; padding:1px 2px!important; line-height:1.1!important; border-width:1px!important; }
-  body.print-final .report-header h2 { font-size:15px!important; margin:1px 0!important; }
-  body.print-final .report-header h3 { font-size:12px!important; margin:1px 0!important; }
-  body.print-final .report-header p { font-size:10px!important; margin:1px 0!important; }
-  body.print-final .report-logo { max-width:20px!important; max-height:14px!important; margin:0 auto!important; padding:0!important; }
-  body.print-final .print-table { width:100%!important; min-width:0!important; table-layout:fixed!important; border-collapse:collapse!important; margin:0!important; }
-  body.print-final .print-table th, body.print-final .print-table td { box-sizing:border-box!important; padding:1px 1px!important; line-height:1.0!important; font-size:14px!important; font-weight:800!important; text-align:center!important; vertical-align:middle!important; overflow-wrap:normal!important; }
-  /* بعد إضافة التسلسل: الأول تسلسل، الثاني الاسم، والأخير النتيجة */
-  body.print-final .print-table th:first-child, body.print-final .print-table td:first-child { width:3%!important; font-size:12px!important; white-space:nowrap!important; }
-  body.print-final .print-table th:nth-child(2), body.print-final .print-table td:nth-child(2) { width:25%!important; font-size:15px!important; font-weight:900!important; white-space:nowrap!important; text-align:right!important; padding-right:3px!important; }
-  body.print-final .print-table th:last-child, body.print-final .print-table td:last-child { width:5%!important; font-size:12px!important; white-space:nowrap!important; }
-  body.print-final .print-table input { display:none!important; }
-  body.print-final .print-continuation { font-size:11px!important; margin:0 0 1px!important; padding:0!important; }
-  body.print-final #classStats { margin-top:2px!important; padding:2px!important; }
-  body.print-final #classStats .stats-grid { gap:2px!important; }
-  body.print-final #classStats .stats-box { padding:2px 1px!important; }
-  body.print-final #classStats .stats-box small { font-size:9px!important; }
-  body.print-final #classStats .stats-box h2 { font-size:12px!important; margin:0!important; }
-  body.print-final #classStats p { font-size:8px!important; margin:0!important; }
+/* ===== واجهة درجاتي الجديدة: طبقة تصميم مستقلة مع إبقاء وظائف النظام ===== */
+:root{
+  --bg:#091321;--panel:#111f32;--panel2:#182b42;--blue:#b88b4a;
+  --silver:#f0e8d8;--text:#f7f4ed;--muted:#a8b5c4;
+  --gold:#e8c98c;--gold-deep:#9d7438;--navy:#081426;
+  --surface-line:rgba(220,190,132,.22);
+}
+body{
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(46,83,111,.34),transparent 38%),
+    radial-gradient(ellipse at 0% 35%,rgba(141,103,52,.10),transparent 35%),
+    #091321;
+  color:#f7f4ed;
+}
+.app-header{
+  position:sticky;top:0;z-index:1200;
+  padding:12px 16px!important;min-height:68px;
+  background:rgba(7,19,34,.94)!important;
+  border-bottom:1px solid rgba(232,201,140,.32)!important;
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+}
+.header-brand{display:flex;align-items:center;gap:11px}
+.header-mark{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(145deg,#f0d49a,#a97939);color:#142238;
+  font-family:Georgia,serif;font-size:27px;font-weight:900;
+  box-shadow:0 5px 14px rgba(0,0,0,.28),inset 0 1px 1px #fff8;
+}
+.app-header h1{font-size:22px!important;letter-spacing:0!important;margin:0!important}
+.app-header small{display:block;margin-top:3px;color:#aebdca;font-size:10px}
+.header-status{
+  display:flex;align-items:center;gap:6px;padding:7px 10px;
+  border:1px solid rgba(142,184,158,.28);border-radius:30px;
+  color:#b8d8c1;font-size:10px;background:rgba(67,117,83,.12)
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#79c795;box-shadow:0 0 9px #79c795}
+main{max-width:1040px!important;padding:14px 14px 112px!important}
+#home{padding-bottom:18px}
+.poster-hero{
+  min-height:158px;margin:4px 0 13px;padding:16px 14px;
+  border:1px solid rgba(232,201,140,.48);border-radius:22px;
+  background:linear-gradient(115deg,#142b43 0%,#1b3046 54%,#342719 130%);
+  box-shadow:0 14px 28px #0005,inset 0 1px 0 #ffffff12;
+}
+.poster-hero:before{inset:6px;border-color:#d9b97955;border-radius:17px}
+.poster-photo{flex-basis:88px!important;width:88px!important;height:112px!important;border-width:2px!important;border-radius:14px!important}
+.poster-name{font-size:clamp(25px,6vw,35px)!important;color:#f4d99f!important;text-shadow:0 2px 10px #0009!important}
+.poster-kicker{font-size:11px!important;background:linear-gradient(120deg,#87612f,#b88b4a)!important;color:#fff5df!important;box-shadow:none!important;border-color:#e5c98e!important}
+.poster-line{font-size:12px!important;color:#f1d49a!important}
+.poster-app{font-size:10px!important;color:#c6d1dc!important}
+.quick-tools{gap:9px!important;margin:12px 0 17px!important}
+.quick-tool{
+  min-height:67px!important;border:1px solid rgba(232,201,140,.35)!important;
+  border-radius:16px!important;background:linear-gradient(145deg,#1c3852,#13263b)!important;
+  box-shadow:0 7px 15px #0004!important;justify-content:flex-start!important;
+  padding:10px 13px!important
+}
+.quick-tool span{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e5c88e18;font-size:22px!important}
+.quick-tool b{font-size:12px!important;color:#f3e5c8}
+.dashboard-summary{
+  margin:13px 0 18px;padding:13px;border:1px solid var(--surface-line);
+  border-radius:19px;background:linear-gradient(145deg,rgba(24,43,64,.94),rgba(13,27,44,.94));
+  box-shadow:0 9px 22px #0003
+}
+.summary-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.summary-heading span{font-size:14px;font-weight:900;color:#f0d49b}
+.summary-heading small{font-size:10px;color:#a9b8c8}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.summary-card{
+  min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:11px 5px;border:1px solid #ffffff10;border-radius:14px;
+  background:linear-gradient(150deg,#203951,#14263a)
+}
+.summary-icon{font-size:19px}
+.summary-card strong{font-size:22px;color:#f0d49b;line-height:1.2}
+.summary-card small{font-size:10px;color:#b8c5d1}
+.home-section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:18px 2px 10px;padding:0 2px
+}
+.home-section-head div{display:flex;flex-direction:column;gap:3px}
+.home-section-head b{font-size:15px;color:#f0d49b}
+.home-section-head small{font-size:10px;color:#aebdca}
+.home-section-head>span{font-size:23px}
+.icon-grid{gap:10px!important}
+.icon-tile{
+  min-height:112px!important;padding:13px 8px!important;margin:0!important;
+  border:1px solid rgba(232,201,140,.25)!important;border-radius:18px!important;
+  background:linear-gradient(150deg,#1b354e,#102237)!important;
+  box-shadow:0 7px 17px #0004,inset 0 1px 0 #ffffff0b!important;
+  transition:transform .16s,border-color .16s,background .16s
+}
+.icon-tile:active{transform:scale(.97)}
+.icon-tile .tile-symbol{font-size:29px!important}
+.icon-tile .tile-label{font-size:12px!important;color:#f5e8ce!important}
+.icon-tile.teacher-selected{border-color:#f0d49b!important}
+.settings-panel,.section{
+  border:1px solid rgba(232,201,140,.2)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#14283e,#0e1d30)!important;
+  box-shadow:0 9px 24px #0003!important
+}
+.item{border:1px solid #ffffff10;background:#192e45!important;border-radius:13px!important}
+button{border-radius:11px}
+button:not(.bottom-nav button):not(.splash-enter){transition:filter .15s,transform .15s}
+button:not(.bottom-nav button):active{filter:brightness(1.12)}
+input,textarea,select{border-color:#526b82!important;background:#0d1a2b!important}
+.bottom-nav{
+  left:10px!important;right:10px!important;bottom:8px!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(232,201,140,.42)!important;border-radius:19px!important;
+  background:rgba(7,18,32,.96)!important;box-shadow:0 9px 30px #0009!important;
+  backdrop-filter:blur(18px)
+}
+.bottom-nav button{
+  min-height:55px!important;padding:5px 2px!important;border-radius:13px!important;
+  color:#9eafbf!important;gap:3px!important;font-size:10px!important
+}
+.bottom-nav button svg{width:20px!important;height:20px!important}
+.bottom-nav button span{display:block!important;font-size:9px!important;white-space:nowrap}
+.bottom-nav button.active{
+  color:#f2d69e!important;background:linear-gradient(145deg,#493a25,#2a2b2a)!important;
+  box-shadow:inset 0 0 0 1px #a9854d!important
+}
+.section>h2{color:#f0d49b!important}
+#homeEmpty{color:#f2eadb}
+@media(max-width:380px){
+  .header-status{font-size:9px;padding:6px 7px}
+  .app-header{padding:10px 11px!important}
+  .summary-heading small{font-size:9px}
+  .summary-card{padding:9px 3px}
+  .bottom-nav{left:6px!important;right:6px!important}
+  .bottom-nav button span{font-size:8px!important}
+}
+@media print{
+  .dashboard-summary,.home-section-head{display:none!important}
+}
+
+
+/* إعدادات الملف الشخصي والطباعة الجديدة */
+.profile-setup{display:none;position:fixed;inset:0;z-index:12000;background:rgba(3,10,20,.94);padding:18px;align-items:center;justify-content:center}
+.profile-setup.show{display:flex}
+.profile-setup-card{width:100%;max-width:470px;max-height:92vh;overflow:auto;background:#12243b;border:1px solid #d0aa64;border-radius:20px;padding:18px;box-shadow:0 20px 60px #000b}
+.profile-setup-card h2{color:#f0d49b;text-align:center;margin:5px 0 8px}
+.profile-setup-card p{color:#c4cfdb;text-align:center;font-size:13px}
+.profile-photo-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;color:#f0d49b}
+.profile-photo-pick img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid #d0aa64;background:#fff}
+.profile-edit-btn{font-size:10px;padding:5px 9px;margin-top:5px;background:#354b63;border:1px solid #b89558}
+.print-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0;padding:10px;border:1px solid #9c814e;border-radius:10px;background:#172b43}
+.print-config label{display:block;font-size:11px;margin-bottom:3px}
+.print-config input,.print-config select{min-height:36px;padding:7px;font-size:13px;margin:2px 0 5px}
+.print-config .wide{grid-column:1/-1}
+.print-custom-header{display:flex;direction:ltr;justify-content:space-between;align-items:stretch;gap:8px;margin:0 0 5px;padding:5px;border:2px double #315b89;background:#fff;color:#111;min-height:55px}
+.print-info-left{direction:rtl;text-align:right;flex:1;font-size:14px;font-weight:900;line-height:1.55}
+.print-info-left strong{display:block;font-size:19px;font-weight:900;color:#142b49}
+.print-info-right{direction:rtl;text-align:right;flex:0 0 30%;min-width:22%;border:1px solid #555;padding:5px;font-size:12px;font-weight:700;white-space:pre-wrap;min-height:45px}
+.print-info-right:before{content:'ملاحظات';display:block;font-size:10px;color:#555;font-weight:900}
+@media print{
+ body.print-final .print-info-left,body.print-daily .print-info-left{font-size:12px!important;font-weight:900!important}
+ body.print-final .print-info-left strong,body.print-daily .print-info-left strong{font-size:17px!important}
+ body.print-final .print-info-right,body.print-daily .print-info-right{font-size:11px!important;min-height:38px!important}
+ body.print-final .print-table th:first-child,body.print-final .print-table td:first-child,
+ body.print-daily .print-table th:first-child,body.print-daily .print-table td:first-child{width:4%!important;max-width:4%!important}
+ body.print-final .print-table th:nth-child(2),body.print-final .print-table td:nth-child(2),
+ body.print-daily .print-table th:nth-child(2),body.print-daily .print-table td:nth-child(2){white-space:nowrap!important;overflow:visible!important}
+ body.print-final .print-table th:last-child,body.print-final .print-table td:last-child{width:7%!important;max-width:7%!important;white-space:nowrap!important}
+ body.print-daily .print-table th:nth-last-child(2),body.print-daily .print-table td:nth-last-child(2){width:8%!important;white-space:nowrap!important}
+ body.print-theme-redgreen .print-table th{background:#c62828!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-redgreen .print-table tbody tr:nth-child(even) td{background:#e4f1e5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bluered .print-table th{background:#1557a0!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bluered .print-table tbody tr:nth-child(even) td{background:#f8e5e5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bw .print-table th{background:#e5e5e5!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bw .print-table tbody tr:nth-child(even) td{background:#f4f4f4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bluesilver .print-table th{background:#315b89!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-bluesilver .print-table tbody tr:nth-child(even) td{background:#e8eef5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-greenblack .print-table th{background:#174b36!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-greenblack .print-table tbody tr:nth-child(even) td{background:#e5eee7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-navygold .print-table th{background:#102544!important;color:#f5d58d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-navygold .print-table tbody tr:nth-child(even) td{background:#f5f0e5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-purple .print-table th{background:#673ab7!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-purple .print-table tbody tr:nth-child(even) td{background:#eee8f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-burgundy .print-table th{background:#800020!important;color:#f8e7b2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-theme-burgundy .print-table tbody tr:nth-child(even) td{background:#f5e9ec!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+:root{--paper-name-width:40%;--paper-row-height:8mm;--paper-font-size:12px;--paper-head-size:22px}
+@media print{
+ body.print-final #finalPrintPages .print-table th:first-child,body.print-final #finalPrintPages .print-table td:first-child{width:5%!important;padding-left:1px!important;padding-right:1px!important}
+ body.print-final #finalPrintPages .print-table th:nth-child(2),body.print-final #finalPrintPages .print-table td:nth-child(2){width:var(--paper-name-width)!important;white-space:nowrap!important;overflow:visible!important;font-size:var(--paper-font-size)!important;font-weight:800!important}
+ body.print-final #finalPrintPages .print-table th:not(:first-child),body.print-final #finalPrintPages .print-table td:not(:first-child){padding:2px 1px!important;font-size:var(--paper-font-size)!important}
+ body.print-final #finalPrintPages .print-table tr,body.print-daily #dailyPrintArea .print-table tr{height:var(--paper-row-height)!important}
+ body.print-final #finalPrintPages .print-table th,body.print-final #finalPrintPages .print-table td,body.print-daily #dailyPrintArea .print-table th,body.print-daily #dailyPrintArea .print-table td{line-height:1.12!important;padding-top:2px!important;padding-bottom:2px!important}
+ body.print-final #finalPrintPages .print-official-box strong,body.print-final #finalPrintPages .report-header h2,body.print-daily #dailyPrintArea .print-official-box strong,body.print-daily #dailyPrintArea .daily-print-heading h2{font-size:var(--paper-head-size)!important}
+ body.print-daily #dailyPrintArea .print-table th:first-child,body.print-daily #dailyPrintArea .print-table td:first-child{width:5%!important;padding-left:1px!important;padding-right:1px!important}
+ body.print-daily #dailyPrintArea .print-table th:nth-child(2),body.print-daily #dailyPrintArea .print-table td:nth-child(2){width:var(--paper-name-width)!important;white-space:nowrap!important;overflow:visible!important;font-size:var(--paper-font-size)!important;font-weight:800!important}
+ body.print-daily #dailyPrintArea .print-table th:not(:first-child),body.print-daily #dailyPrintArea .print-table td:not(:first-child){padding:2px 1px!important;font-size:var(--paper-font-size)!important}
+}
+#paperDesigner{display:none;position:fixed;inset:0;z-index:12000;background:#000b;align-items:center;justify-content:center;padding:12px}
+#paperDesigner.open{display:flex}
+#paperDesigner .designer-panel{width:min(100%,520px);max-height:92vh;overflow:auto;background:#14243d;border:2px solid #b08a4d;border-radius:16px;padding:16px;color:#fff}
+#paperDesigner h3{margin:0 0 12px;color:#f2d58a;text-align:center}
+#paperDesigner label{display:block;margin:12px 0 4px}
+#paperDesigner input[type=range]{width:100%;accent-color:#e9c77d}
+#paperDesigner .designer-value{float:left;color:#f2d58a;font-weight:bold}
+#paperDesigner .designer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#paperDesigner button{flex:1;min-width:100px}
+
+/* ترويسة الطباعة ثلاثية الأبعاد: الحقول الأربعة فقط */
+.print-custom-header{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ direction:rtl!important;align-items:stretch!important;justify-content:center!important;
+ gap:8px!important;width:min(100%,900px)!important;box-sizing:border-box!important;
+ margin:0 auto 9px!important;padding:12px!important;min-height:0!important;
+ border:3px solid #294b70!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#f8fbff 0%,#d7e5f4 48%,#a9c2dc 100%)!important;
+ color:#10243c!important;
+ box-shadow:0 7px 0 #294b70,0 12px 18px #0005,inset 0 2px 5px #fff!important;
+ text-align:center!important;direction:rtl!important;
+}
+.print-info-item{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;min-width:0!important;
+ padding:9px 5px!important;border:2px solid #54779d!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#fff 0%,#e4edf7 55%,#c5d6e8 100%)!important;
+ box-shadow:0 4px 0 #6b829b,0 6px 8px #0003,inset 0 2px 4px #fff!important;
+ line-height:1.3!important;
+}
+.print-info-item span{font-size:clamp(16px,2.1vw,23px)!important;font-weight:1000!important;color:#294b70!important}
+.print-info-item strong{display:block!important;font-size:clamp(24px,3vw,34px)!important;font-weight:1000!important;color:#071b33!important;overflow-wrap:anywhere!important}
+@media print{
+ .print-custom-header{
+  width:100%!important;margin:0 auto 4mm!important;padding:2.3mm!important;gap:1.8mm!important;
+  border-width:2.5px!important;border-radius:5mm!important;
+  box-shadow:0 2mm 0 #294b70,0 3mm 4mm #0004,inset 0 1mm 1mm #fff!important;
+  print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;
+ }
+ .print-info-item{padding:1.9mm 1.2mm!important;border-radius:3mm!important;box-shadow:0 1.2mm 0 #6b829b,0 1.8mm 2mm #0003,inset 0 1mm 1mm #fff!important}
+ .print-info-item span{font-size:18pt!important}
+ .print-info-item strong{font-size:24pt!important;line-height:1.2!important}
+ body.print-final .print-custom-header,
+ body.print-daily .print-custom-header{display:grid!important}
+}
+
+
+/* تحسين جدول الدرجات على الهاتف: وضوح الإدخال وسهولة التمرير */
+#finalClassView .table-wrap{
+ width:100%!important;max-width:100%!important;overflow-x:auto!important;
+ overflow-y:visible!important;-webkit-overflow-scrolling:touch!important;
+ border:1px solid #526983!important;border-radius:12px!important;
+ background:#f5f8fc!important;scrollbar-width:thin!important;
+}
+#finalClassView table{
+ width:860px!important;min-width:860px!important;table-layout:fixed!important;
+ border-collapse:separate!important;border-spacing:0!important;
+}
+#finalClassView th{
+ position:sticky!important;top:0!important;z-index:2!important;
+ background:linear-gradient(180deg,#29496e,#142b48)!important;
+ color:#fff!important;font-size:14px!important;font-weight:900!important;
+ padding:10px 3px!important;white-space:normal!important;line-height:1.25!important;
+ border:1px solid #9aabc0!important;
+}
+#finalClassView th:first-child,#finalClassView td:first-child{
+ position:sticky!important;right:0!important;z-index:3!important;
+ width:145px!important;min-width:145px!important;max-width:145px!important;
+ background:#e4edf7!important;color:#10243c!important;
+ font-weight:900!important;text-align:right!important;
+ box-shadow:-3px 0 7px #07152c25!important;
+}
+#finalClassView th:first-child{z-index:5!important;background:#29496e!important;color:#fff!important}
+#finalClassView th:not(:first-child),#finalClassView td:not(:first-child){
+ width:59px!important;min-width:59px!important;max-width:59px!important;
+}
+#finalClassView td{
+ padding:6px 3px!important;text-align:center!important;
+ border:1px solid #c2ccd8!important;background:#fff!important;
+ vertical-align:middle!important;
+}
+#finalClassView tbody tr:nth-child(even) td{background:#edf3fa!important}
+#finalClassView tbody tr:nth-child(even) td:first-child{background:#dce8f5!important}
+#finalClassView td input[data-field]{
+ display:block!important;width:100%!important;min-width:0!important;
+ height:46px!important;min-height:46px!important;box-sizing:border-box!important;
+ padding:4px 2px!important;margin:0!important;border:2px solid #8298b2!important;
+ border-radius:9px!important;background:#fff!important;color:#10243c!important;
+ -webkit-text-fill-color:#10243c!important;opacity:1!important;
+ font-family:Tahoma,Arial,sans-serif!important;font-size:17px!important;
+ font-weight:900!important;text-align:center!important;box-shadow:inset 0 1px 3px #0001!important;
+}
+#finalClassView td input[data-field][readonly]{
+ background:#e2eaf3!important;color:#183b60!important;
+ -webkit-text-fill-color:#183b60!important;border-color:#9aabc0!important;
+}
+#finalClassView td input[data-field]:focus{
+ outline:3px solid #e9c77d!important;outline-offset:1px!important;
+ border-color:#9b742f!important;background:#fffdf5!important;
+}
+#finalClassView td input.fail-grade{color:#c01835!important;-webkit-text-fill-color:#c01835!important;text-decoration:underline!important}
+#finalClassView td button{font-size:12px!important;padding:7px 5px!important;margin:2px!important;white-space:nowrap!important}
+@media(max-width:600px){
+ #finalClassView .table-wrap{margin-inline:-2px!important;width:calc(100% + 4px)!important}
+ #finalClassView table{width:820px!important;min-width:820px!important}
+ #finalClassView th:not(:first-child),#finalClassView td:not(:first-child){
+  width:55px!important;min-width:55px!important;max-width:55px!important;
+ }
+ #finalClassView th:first-child,#finalClassView td:first-child{
+  width:145px!important;min-width:145px!important;max-width:145px!important;
+ }
+ #finalClassView td input[data-field]{height:44px!important;min-height:44px!important;font-size:16px!important}
 }
 
 </style>
   <link rel="manifest" href="./manifest.json">
 </head>
 <body>
+
+<div id="profileSetup" class="profile-setup" role="dialog" aria-modal="true" aria-labelledby="profileSetupTitle">
+ <div class="profile-setup-card">
+  <h2 id="profileSetupTitle">مرحباً بك في درجاتي</h2>
+  <p>أدخل معلومات المدرس لتخصيص واجهة التطبيق. الصورة اختيارية ويمكن تغيير المعلومات لاحقاً.</p>
+  <label for="profileName">اسم المدرس</label><input id="profileName" type="text" placeholder="الاسم الكامل" autocomplete="name">
+  <label for="profileSubject">الاختصاص</label><input id="profileSubject" type="text" placeholder="مثلاً: الرياضيات">
+  <div class="profile-photo-pick"><img id="profilePhotoPreview" alt="معاينة الصورة" src="" style="display:none"><button type="button" class="secondary" onclick="$('profilePhotoFile').click()">اختيار صورة (اختياري)</button><input id="profilePhotoFile" type="file" accept="image/*" hidden></div>
+  <div class="bulk-modal-actions"><button type="button" onclick="saveTeacherProfile()">حفظ وبدء الاستخدام</button></div>
+ </div>
+</div>
 
 <div id="appSplash" aria-label="واجهة ترحيبية">
   <div class="splash-content">
@@ -687,12 +981,12 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
   </div>
 </div>
 
-<header>
-<div>
-<h1>درجاتي</h1>
-<small>نظام إدارة وحساب درجات الطلاب</small>
-</div>
-<div style="font-size:30px">📘</div>
+<header class="app-header">
+  <div class="header-brand">
+    <div class="header-mark">د</div>
+    <div><h1>درجاتي</h1><small>منظومة إدارة الدرجات</small></div>
+  </div>
+  <div class="header-status"><span class="status-dot"></span><span>يعمل دون إنترنت</span></div>
 </header>
 
 <main>
@@ -703,15 +997,23 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
       <div id="posterPhotoPlaceholder"><span>✦</span><small>أضف صورتك الشخصية هنا</small></div>
       <input id="posterPhotoInput" type="file" accept="image/*" hidden onchange="savePosterPhoto(this.files&&this.files[0])">
     </div>
-    <div class="poster-copy"><div class="poster-kicker">أستاذ الرياضيات</div><div class="poster-name">كريم جابر</div><div class="poster-line">التميز يبدأ من الفهم</div><div class="poster-app">تطبيق درجاتي · إدارة الدرجات والطلاب</div></div>
+    <div class="poster-copy"><div class="poster-kicker" id="posterSubject">مدرس</div><div class="poster-name" id="posterTeacherName">مدرس درجاتي</div><div class="poster-line">التميز يبدأ من الفهم</div><div class="poster-app">تطبيق درجاتي · إدارة الدرجات والطلاب</div><button type="button" class="profile-edit-btn" onclick="openTeacherProfile()">✏️ تعديل معلومات المدرس</button></div>
     <div class="poster-math">∑　π　√x　 f(x)</div>
   </div>
   <div class="quick-tools">
     <button class="quick-tool" onclick="show('rosters')"><span>👥</span><b>أسماء الطلاب</b></button>
     <button class="quick-tool" onclick="show('schedule')"><span>📅</span><b>جدول الحصص الأسبوعي</b></button>
   </div>
+  <div class="dashboard-summary" aria-label="ملخص التطبيق">
+    <div class="summary-heading"><span>نظرة عامة</span><small>بياناتك محفوظة على هذا الجهاز</small></div>
+    <div class="summary-grid">
+      <div class="summary-card"><span class="summary-icon">👨‍🏫</span><strong id="statTeachers">0</strong><small>المدرسون</small></div>
+      <div class="summary-card"><span class="summary-icon">🏫</span><strong id="statClasses">0</strong><small>الصفوف</small></div>
+      <div class="summary-card"><span class="summary-icon">👥</span><strong id="statStudents">0</strong><small>الطلاب</small></div>
+    </div>
+  </div>
   <div id="teacherDashboard">
-    <div class="icon-section-title">👨‍🏫 المدرسون</div>
+    <div class="home-section-head"><div><b>مساحة العمل</b><small>اختر المدرس لعرض صفوفه وكشوفه</small></div><span>👨‍🏫</span></div>
     <div id="homeTeacherGrid" class="icon-grid"></div>
   </div>
   <div id="classDashboard" style="display:none">
@@ -760,9 +1062,16 @@ body.theme-light .section,body.theme-light .item{color:#14243d}
 <h2>📝 النظام اليومي</h2>
 <div class="item" id="dailyManager"><h3>كشوف المدرسين اليومية</h3><label>المدرس</label><select id="dailyTeacherSelect"><option value="">اختر المدرس</option></select><label>الكشف اليومي</label><select id="dailySheetSelect"><option value="">اختر الكشف</option></select><input id="newDailySheetName" type="text" placeholder="اسم الكشف الجديد"><button id="createDailySheet" type="button">＋ إنشاء كشف يومي جديد</button><p><small>لكل مدرس عدة كشوف يومية مستقلة. الكشف القديم لن يُنقل تلقائياً.</small></p></div>
 <label>الأرقام في الطباعة</label><select id="digitModeDaily"><option value="arab">العربية ١٢٣</option><option value="latin">الإنجليزية 123</option></select>
-<label for="printThemeDaily">ألوان الطباعة</label>
-<select id="printThemeDaily" onchange="applyPrintTheme(this.value)"><option value="bw">أبيض وأسود</option><option value="redgreen">أحمر وأخضر</option><option value="bluesilver">أزرق وفضي</option></select>
-<button id="printDaily" style="background:#1769aa;color:white">🖨️ طباعة كشف النظام اليومي / PDF</button>
+<div class="print-config" id="dailyPrintConfig">
+ <div><label for="dailyPrintTeacher">اسم المدرس</label><input id="dailyPrintTeacher" type="text" placeholder="اسم المدرس"></div>
+ <div><label for="dailyPrintSubject">المادة</label><input id="dailyPrintSubject" type="text" placeholder="المادة"></div>
+ <div><label for="dailyPrintClass">الصف</label><input id="dailyPrintClass" type="text" placeholder="الصف"></div>
+ <div><label for="dailyPrintExam">نوع الامتحان</label><input id="dailyPrintExam" type="text" placeholder="نوع الامتحان"></div>
+ <div class="wide"><label for="dailyPrintNote">ملاحظات أعلى يمين الكشف</label><input id="dailyPrintNote" type="text" placeholder="اكتب أي معلومة تريد ظهورها"></div>
+ <div><label for="dailyPrintRows">عدد الطلاب في الصفحة</label><select id="dailyPrintRows"><option>20</option><option>25</option><option>30</option><option selected>35</option></select></div>
+ <div><label for="printThemeDaily">ألوان الكشف المطبوع</label><select id="printThemeDaily" onchange="applyPrintTheme(this.value)"><option value="bw">أسود وأبيض</option><option value="redgreen">أحمر وأخضر</option><option value="bluered">أزرق وأحمر</option><option value="bluesilver">أزرق وفضي</option><option value="greenblack">أخضر وأسود</option><option value="navygold">كحلي وذهبي</option><option value="purple">بنفسجي وفضي</option><option value="burgundy">عنابي وذهبي</option></select></div>
+</div>
+<button type="button" onclick="openPaperDesigner(&quot;daily&quot;)" class="secondary">📐 معاينة وتنسيق الورقة</button><button id="printDaily" style="background:#1769aa;color:white">🖨️ طباعة كشف النظام اليومي / PDF</button>
 <button id="sendDailyGrades" class="secondary" style="margin-top:8px">📤 إرسال الدرجات إلى النظام النهائي</button>
 <div id="dailyTransferModal" class="bulk-modal" role="dialog" aria-modal="true" aria-labelledby="dailyTransferTitle">
   <div class="bulk-modal-box">
@@ -911,7 +1220,7 @@ function localDigits(v,mode){return mode==="latin"?String(v).replace(/[٠-٩]/g,
 function askText(title,initial=""){return new Promise(resolve=>{const m=$("textEntryModal"),i=$("textEntryValue");$("textEntryTitle").textContent=title;i.value=initial;m.classList.add("show");i.focus();const done=v=>{m.classList.remove("show");$("textEntryOk").onclick=null;$("textEntryCancel").onclick=null;resolve(v);};$("textEntryOk").onclick=()=>done(i.value);$("textEntryCancel").onclick=()=>done(null);});}
 function saveDailySheets(){localStorage.setItem("darajati_daily_sheets",JSON.stringify(dailySheets));}
 function persistActiveDaily(){if(!activeDailySheetId)return;for(const tid in dailySheets){const sh=(dailySheets[tid]||[]).find(x=>String(x.id)===String(activeDailySheetId));if(sh){sh.data=daily;saveDailySheets();return;}}}
-function setupDailyManager(){const ts=$("dailyTeacherSelect"),ss=$("dailySheetSelect");if(!ts||!ss)return;ts.innerHTML='<option value="">اختر المدرس</option>'+teachers.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");ts.onchange=()=>{persistActiveDaily();activeDailySheetId=null;ss.innerHTML='<option value="">اختر الكشف</option>';(dailySheets[ts.value]||[]).forEach(sh=>{const o=document.createElement("option");o.value=sh.id;o.textContent=sh.name;ss.append(o);});};ss.onchange=()=>{persistActiveDaily();const sh=(dailySheets[ts.value]||[]).find(x=>String(x.id)===ss.value);if(!sh)return;activeDailySheetId=sh.id;daily=sh.data;localStorage.setItem("darajati_daily",JSON.stringify(daily));renderDaily();};$("createDailySheet").onclick=()=>{const tid=ts.value,name=$("newDailySheetName").value.trim();if(!tid)return alert("اختر المدرس أولاً.");if(!name)return alert("اكتب اسم الكشف الجديد.");persistActiveDaily();if(!dailySheets[tid])dailySheets[tid]=[];const sh={id:Date.now(),name,data:{name,columns:[],students:[]}};dailySheets[tid].push(sh);saveDailySheets();$("newDailySheetName").value="";ts.onchange();ss.value=String(sh.id);ss.onchange();};}
+function setupDailyManager(){const ts=$("dailyTeacherSelect"),ss=$("dailySheetSelect");if(!ts||!ss)return;ts.innerHTML='<option value="">اختر المدرس</option>'+teachers.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");ts.onchange=()=>{persistActiveDaily();activeDailySheetId=null;const selected=teachers.find(t=>String(t.id)===String(ts.value));if($("dailyPrintTeacher"))$("dailyPrintTeacher").value=selected?.name||teacherProfile?.name||"";if($("dailyPrintSubject"))$("dailyPrintSubject").value=selected?.subject||teacherProfile?.subject||"";ss.innerHTML='<option value="">اختر الكشف</option>';(dailySheets[ts.value]||[]).forEach(sh=>{const o=document.createElement("option");o.value=sh.id;o.textContent=sh.name;ss.append(o);});};ss.onchange=()=>{persistActiveDaily();const sh=(dailySheets[ts.value]||[]).find(x=>String(x.id)===ss.value);if(!sh)return;activeDailySheetId=sh.id;daily=sh.data;localStorage.setItem("darajati_daily",JSON.stringify(daily));renderDaily();};$("createDailySheet").onclick=()=>{const tid=ts.value,name=$("newDailySheetName").value.trim();if(!tid)return alert("اختر المدرس أولاً.");if(!name)return alert("اكتب اسم الكشف الجديد.");persistActiveDaily();if(!dailySheets[tid])dailySheets[tid]=[];const sh={id:Date.now(),name,data:{name,columns:[],students:[]}};dailySheets[tid].push(sh);saveDailySheets();$("newDailySheetName").value="";ts.onchange();ss.value=String(sh.id);ss.onchange();};}
 
 let daily=JSON.parse(localStorage.getItem("darajati_daily")||
 '{"name":"","columns":[],"students":[]}');
@@ -925,6 +1234,11 @@ function renderHomeTeachers(){
   const grid=$("homeTeacherGrid"),empty=$("homeEmpty");
   if(!grid)return;
   grid.innerHTML="";
+  const classCount=teachers.reduce((n,t)=>n+(Array.isArray(t.classes)?t.classes.length:0),0);
+  const studentCount=teachers.reduce((n,t)=>n+(Array.isArray(t.classes)?t.classes.reduce((m,c)=>m+(Array.isArray(c.students)?c.students.length:0),0):0),0);
+  if($("statTeachers"))$("statTeachers").textContent=teachers.length;
+  if($("statClasses"))$("statClasses").textContent=classCount;
+  if($("statStudents"))$("statStudents").textContent=studentCount;
   if(!teachers.length){empty.style.display="block";return;}
   empty.style.display="none";
   teachers.forEach(t=>{
@@ -991,6 +1305,39 @@ $("home").style.display="block";
 $("teacherDashboard").style.display="block";$("classDashboard").style.display="none";renderHomeTeachers();
 document.querySelectorAll(".section").forEach(s=>s.style.display="none");
 setActiveNav("home");
+}
+let teacherProfile=JSON.parse(localStorage.getItem("darajati_teacher_profile")||"null");
+let pendingProfilePhoto="";
+function openTeacherProfile(){
+ const m=$("profileSetup");if(!m)return;
+ $("profileName").value=teacherProfile?.name||"";$("profileSubject").value=teacherProfile?.subject||"";
+ pendingProfilePhoto=teacherProfile?.photo||"";
+ const preview=$("profilePhotoPreview");if(pendingProfilePhoto){preview.src=pendingProfilePhoto;preview.style.display="block";}else{preview.removeAttribute("src");preview.style.display="none";}
+ m.classList.add("show");
+}
+function saveTeacherProfile(){
+ const name=$("profileName").value.trim(),subject=$("profileSubject").value.trim();
+ if(!name||!subject){alert("يرجى كتابة اسم المدرس والاختصاص.");return;}
+ teacherProfile={name,subject,photo:pendingProfilePhoto||""};
+ try{localStorage.setItem("darajati_teacher_profile",JSON.stringify(teacherProfile));}catch(e){alert("تعذر حفظ الصورة بسبب مساحة التخزين. اختر صورة أصغر أو احذف الصورة.");return;}
+ applyTeacherProfile();$("profileSetup").classList.remove("show");
+}
+function applyTeacherProfile(){
+ if(!teacherProfile)return;
+ if($("posterTeacherName"))$("posterTeacherName").textContent=teacherProfile.name||"مدرس درجاتي";
+ if($("posterSubject"))$("posterSubject").textContent=teacherProfile.subject||"مدرس";
+ if(teacherProfile.photo){showPosterPhoto(teacherProfile.photo);}
+}
+$("profilePhotoFile").addEventListener("change",function(){const f=this.files&&this.files[0];if(!f)return;if(!f.type.startsWith("image/"))return alert("اختر صورة صالحة.");if(f.size>6*1024*1024)return alert("اختر صورة أقل من 6 ميغابايت.");const r=new FileReader();r.onload=()=>{pendingProfilePhoto=String(r.result||"");const im=$("profilePhotoPreview");im.src=pendingProfilePhoto;im.style.display="block";};r.readAsDataURL(f);});
+function printHeaderMarkup(prefix){
+ const get=id=>$(prefix+id)?.value?.trim()||"";
+ const fields=[
+  ["اسم المدرس",get("Teacher")||"—"],
+  ["المادة",get("Subject")||"—"],
+  ["الصف",get("Class")||"—"],
+  ["نوع الامتحان",get("Exam")||"—"]
+ ];
+ return `<div class="print-custom-header">${fields.map(([label,value])=>`<div class="print-info-item"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join("")}</div>`;
 }
 function closeSplash(){const splash=$("appSplash");if(splash)splash.classList.add("hide");}
 
@@ -1204,9 +1551,16 @@ ${teacher.logo?`<img class="report-logo" src="${teacher.logo}" alt="شعار ا�
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button id="addFinalStudent">+ إضافة طالب</button>
 <button id="bulkAddFinalStudents" class="secondary">📋 إضافة أسماء دفعة واحدة</button>
-<label for="printThemeFinal">ألوان الطباعة</label>
-<select id="printThemeFinal" onchange="applyPrintTheme(this.value)"><option value="bw">أبيض وأسود</option><option value="redgreen">أحمر وأخضر</option><option value="bluesilver">أزرق وفضي</option></select>
-<button id="printFinal" style="background:#1769aa;color:white">🖨️ طباعة / PDF</button>
+<div class="print-config" id="finalPrintConfig">
+ <div><label for="finalPrintTeacher">اسم المدرس</label><input id="finalPrintTeacher" type="text" value="${escapeHtml(teacher.name||'')}"></div>
+ <div><label for="finalPrintSubject">المادة</label><input id="finalPrintSubject" type="text" value="${escapeHtml(teacher.subject||'')}"></div>
+ <div><label for="finalPrintClass">الصف</label><input id="finalPrintClass" type="text" value="${escapeHtml(cls.name||'')}"></div>
+ <div><label for="finalPrintExam">نوع الامتحان</label><input id="finalPrintExam" type="text" placeholder="مثلاً: امتحان نصف السنة"></div>
+
+ <div><label for="finalPrintRows">عدد الطلاب في الصفحة</label><select id="finalPrintRows"><option>20</option><option>25</option><option>30</option><option selected>35</option></select></div>
+ <div><label for="printThemeFinal">ألوان الكشف المطبوع</label><select id="printThemeFinal" onchange="applyPrintTheme(this.value)"><option value="bw">أسود وأبيض</option><option value="redgreen">أحمر وأخضر</option><option value="bluered">أزرق وأحمر</option><option value="bluesilver">أزرق وفضي</option><option value="greenblack">أخضر وأسود</option><option value="navygold">كحلي وذهبي</option><option value="purple">بنفسجي وفضي</option><option value="burgundy">عنابي وذهبي</option></select></div>
+ <div class="wide"><button type="button" onclick="openPaperDesigner(&quot;final&quot;)" class="secondary">📐 معاينة وتنسيق الورقة</button><button id="printFinal" style="background:#1769aa;color:white">🖨️ طباعة / PDF</button></div>
+</div>
 </div>
 <div class="table-wrap">
 <table>
@@ -1283,31 +1637,41 @@ row.style.display=name.toLowerCase().includes(query)?"":"none";
     collator.compare(a.cells[0]?.textContent.trim()||"",b.cells[0]?.textContent.trim()||"")
   );
   const head=original.querySelector("thead").cloneNode(true);
+  const resultIndex=Array.from(head.querySelectorAll("th")).findIndex(th=>th.textContent.trim()==="النتيجة");
   const serialHead=document.createElement("th");serialHead.textContent="ت";head.querySelector("tr").prepend(serialHead);
   const pages=document.createElement("div");pages.id="finalPrintPages";
   const heading=host.querySelector(".report-header");
-  for(let offset=0;offset<rows.length;offset+=34){
+  const perPage=Math.max(1,Math.min(35,Number($("finalPrintRows")?.value||35)));
+  for(let offset=0;offset<rows.length;offset+=perPage){
     const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
-    if(offset===0&&heading)page.appendChild(heading.cloneNode(true));
-    else {const label=document.createElement("h3");label.textContent="تكملة كشف درجات الطلاب";label.className="print-continuation";page.appendChild(label);}
+    {const custom=document.createElement("div");custom.innerHTML=printHeaderMarkup("finalPrint");page.appendChild(custom);}
     const table=original.cloneNode(false);table.classList.add("print-table");table.appendChild(head.cloneNode(true));
     const body=document.createElement("tbody");
-    rows.slice(offset,offset+34).forEach((row,j)=>{
+    rows.slice(offset,offset+perPage).forEach((row,j)=>{
       const copy=row.cloneNode(true);
       const serial=document.createElement("td");serial.textContent=localDigits(offset+j+1,$("digitModeFinal")?.value||"arab");copy.prepend(serial);
       const originalInputs=row.querySelectorAll("input[data-field]");
+      let finalValue="";
       copy.querySelectorAll("input[data-field]").forEach((inp,k)=>{
         const live=originalInputs[k];if(live)inp.value=live.value;
+        if(inp.dataset.field==="final")finalValue=inp.value;
         const span=document.createElement("span");span.textContent=localDigits(inp.value||"—",$("digitModeFinal")?.value||"arab");
         if(inp.value!==""&&Number(inp.value)<50)span.className="fail-grade";
         inp.replaceWith(span);
       });
+      // تثبيت نتيجة الطالب نصاً في نسخة الطباعة: ناجح أو راسب.
+      const resultCell=resultIndex>=0?copy.cells[resultIndex+1]:null;
+      if(resultCell){
+        resultCell.textContent=finalValue===""?"—":(Number(finalValue)>=50?"ناجح":"راسب");
+        resultCell.style.fontWeight="900";
+        resultCell.style.color=finalValue===""?"#000":(Number(finalValue)>=50?"#08752b":"#c00000");
+      }
       if(copy.lastElementChild)copy.lastElementChild.remove();
       body.appendChild(copy);
     });
     table.appendChild(body);page.appendChild(table);pages.appendChild(page);
   }
-  if(!rows.length&&heading){const page=document.createElement("div");page.className="print-page";page.appendChild(heading.cloneNode(true));pages.appendChild(page);}
+  if(!rows.length){const page=document.createElement("div");page.className="print-page";const custom=document.createElement("div");custom.innerHTML=printHeaderMarkup("finalPrint");page.appendChild(custom);pages.appendChild(page);}
   if(stats&&pages.children.length){
     const statCopy=stats.cloneNode(true);statCopy.querySelectorAll("button").forEach(b=>b.remove());
     pages.lastElementChild.appendChild(statCopy);
@@ -1322,7 +1686,7 @@ $("printClassStats").onclick=()=>{
   window.print();
 };
 window.addEventListener("afterprint",()=>{
-  document.body.classList.remove("print-daily","print-final","print-stats","print-theme-bw","print-theme-redgreen","print-theme-bluesilver");
+  document.body.classList.remove("print-daily","print-final","print-stats",... ["bw","redgreen","bluered","bluesilver","greenblack","navygold","purple","burgundy"].map(x=>"print-theme-"+x));
   if(currentTeacherId!==null&&currentClassId!==null&&document.getElementById("finalClassView").style.display!=="none")renderClassView();
 });
   $("addFinalStudent").onclick=async()=>{
@@ -1603,20 +1967,21 @@ $("dailyResults").innerHTML="";
     const failed=daily.students.length-passed;
     const pct=daily.students.length?Math.round(passed/daily.students.length*100):0;
     const heading=document.createElement("div");heading.className="daily-print-heading";
-    heading.innerHTML=`<div class="print-official-head"><div class="print-official-box"><strong>جمهورية العراق</strong><span>وزارة التربية<br>مديرية تربية ذي قار<br>قسم تربية البطحاء</span></div><div class="print-official-box left"><strong>الأستاذ كريم جابر</strong><span>كشف النظام اليومي</span></div></div><h2>كشف درجات النظام اليومي</h2><h3>${escapeHtml(daily.name||"كشف درجات")}</h3><p>مجموع الدرجات العظمى: ${maxTotal}</p>`;
+    heading.innerHTML=printHeaderMarkup("dailyPrint");
     const collator=new Intl.Collator("ar",{sensitivity:"base",numeric:false});
     const rows=Array.from(source.querySelectorAll("tbody tr")).sort((a,b)=>
       collator.compare(a.cells[0]?.textContent.trim()||"",b.cells[0]?.textContent.trim()||"")
     );
     const head=source.querySelector("thead").cloneNode(true);
     const serialHead=document.createElement("th");serialHead.textContent="ت";head.querySelector("tr").prepend(serialHead);
-    for(let offset=0;offset<rows.length;offset+=34){
+    const perPage=Math.max(1,Math.min(35,Number($("dailyPrintRows")?.value||35)));
+    for(let offset=0;offset<rows.length;offset+=perPage){
       const page=document.createElement("div");page.className="print-page"+(offset?" print-page-break":"");
-      if(offset===0)page.appendChild(heading.cloneNode(true));
-      else {const label=document.createElement("h3");label.textContent="تكملة كشف النظام اليومي";label.className="print-continuation";page.appendChild(label);}
+      page.appendChild(heading.cloneNode(true));
+
       const table=source.cloneNode(false);table.classList.add("print-table");table.appendChild(head.cloneNode(true));
       const body=document.createElement("tbody");
-      rows.slice(offset,offset+34).forEach((row,j)=>{
+      rows.slice(offset,offset+perPage).forEach((row,j)=>{
         const copy=row.cloneNode(true);
         const serial=document.createElement("td");serial.textContent=localDigits(offset+j+1,$("digitModeDaily")?.value||"arab");copy.prepend(serial);
         const originalInputs=row.querySelectorAll("input");
@@ -1713,9 +2078,9 @@ $("cancelDailyTransfer").onclick=closeDailyTransfer;
 $("dailyTransferModal").addEventListener("click",e=>{if(e.target===$("dailyTransferModal"))closeDailyTransfer();});
 
 function applyPrintTheme(theme){
-const allowed=["bw","redgreen","bluesilver"];
+const allowed=["bw","redgreen","bluered","bluesilver","greenblack","navygold","purple","burgundy"];
 if(!allowed.includes(theme))theme="bw";
-document.body.classList.remove("print-theme-bw","print-theme-redgreen","print-theme-bluesilver");
+document.body.classList.remove(...allowed.map(x=>"print-theme-"+x));
 document.body.classList.add("print-theme-"+theme);
 }
 
@@ -1809,6 +2174,9 @@ applyUiTheme(localStorage.getItem("darajati_ui_theme")||"navy");
 renderHomeTeachers();
 renderRosters();
 showPosterPhoto(localStorage.getItem("darajati_poster_photo"));
+if(teacherProfile){applyTeacherProfile();}else{setTimeout(()=>openTeacherProfile(),250);}
+if($("dailyPrintTeacher"))$("dailyPrintTeacher").value=teacherProfile?.name||"";
+if($("dailyPrintSubject"))$("dailyPrintSubject").value=teacherProfile?.subject||"";
 
 setTimeout(closeSplash,3200);
 renderDaily();
@@ -1821,5 +2189,24 @@ if ("serviceWorker" in navigator) {
   });
 }
   </script>
+
+<div id="paperDesigner" aria-hidden="true"><div class="designer-panel">
+<h3>معاينة وتنسيق ورقة الطباعة</h3>
+<p style="font-size:13px;color:#c7d3e2;text-align:center">حرّك المؤشرات لضبط شكل الكشف، ثم اضغط «معاينة الطباعة» لمشاهدة الورقة قبل اعتمادها.</p>
+<label for="paperNameWidth">عرض عمود اسم الطالب <span class="designer-value" id="paperNameWidthVal">40%</span></label><input id="paperNameWidth" type="range" min="25" max="65" value="40" step="1">
+<label for="paperRowHeight">ارتفاع صف الطالب <span class="designer-value" id="paperRowHeightVal">8 مم</span></label><input id="paperRowHeight" type="range" min="5" max="16" value="8" step="1">
+<label for="paperFontSize">حجم خط الأسماء والدرجات <span class="designer-value" id="paperFontSizeVal">12</span></label><input id="paperFontSize" type="range" min="9" max="20" value="12" step="1">
+<label for="paperHeadSize">حجم خط الكليشة <span class="designer-value" id="paperHeadSizeVal">22</span></label><input id="paperHeadSize" type="range" min="14" max="32" value="22" step="1">
+<div class="designer-actions"><button type="button" class="secondary" onclick="resetPaperDesigner()">إعادة الضبط</button><button type="button" onclick="closePaperDesigner()">إغلاق</button><button type="button" style="background:#1769aa" onclick="previewPaperPrint()">معاينة الطباعة</button></div>
+</div></div>
+<script>
+let paperPrintTarget="final";
+function setPaperDesign(){const vals={"--paper-name-width":$("paperNameWidth").value+"%","--paper-row-height":$("paperRowHeight").value+"mm","--paper-font-size":$("paperFontSize").value+"px","--paper-head-size":$("paperHeadSize").value+"px"};Object.entries(vals).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));$("paperNameWidthVal").textContent=$("paperNameWidth").value+"%";$("paperRowHeightVal").textContent=$("paperRowHeight").value+" مم";$("paperFontSizeVal").textContent=$("paperFontSize").value;$("paperHeadSizeVal").textContent=$("paperHeadSize").value;}
+function openPaperDesigner(target){paperPrintTarget=target;$("paperDesigner").classList.add("open");$("paperDesigner").setAttribute("aria-hidden","false");setPaperDesign();}
+function closePaperDesigner(){$("paperDesigner").classList.remove("open");$("paperDesigner").setAttribute("aria-hidden","true");}
+function resetPaperDesigner(){$("paperNameWidth").value=40;$("paperRowHeight").value=8;$("paperFontSize").value=12;$("paperHeadSize").value=22;setPaperDesign();}
+function previewPaperPrint(){setPaperDesign();closePaperDesigner();const b=$(paperPrintTarget==="daily"?"printDaily":"printFinal");if(b)b.click();}
+["paperNameWidth","paperRowHeight","paperFontSize","paperHeadSize"].forEach(id=>$(id).addEventListener("input",setPaperDesign));
+</script>
 </body>
 </html>
